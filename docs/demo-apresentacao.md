@@ -113,10 +113,14 @@ Mostre os cartões de frota, manutenções e documentos. Números esperados:
 2. Abra o registro concluído (`/inspections/:id`): mostre o checklist aprovado e
    o **certificado** (`Certificado de Segurança`, validade de 6 meses).
 3. Para demonstrar o ciclo ao vivo, crie uma inspeção em `/inspections/new`,
-   marque os itens como aprovados na tela de detalhe e clique em **Concluir**.
-   O certificado aparece somente se **nenhum** item estiver reprovado.
-4. Se um item for marcado como falha, a inspeção conclui **sem** certificado —
-   use isso para explicar a regra de conformidade.
+   marque os itens como aprovados na tela de detalhe e clique em **Concluir
+   inspeção**. O certificado aparece quando nenhum item estiver reprovado.
+4. **Com item reprovado, a conclusão é permitida pelo backend** (`POST
+   /inspections/:id/complete`): a inspeção fica concluída **sem certificado**
+   (`certificate: null`). Use isso para explicar a regra de conformidade. O
+   frontend ainda desabilita **Concluir inspeção** nesse caso e mostra um aviso
+   pedindo correção — será corrigido na Task 3 do refactor. Até lá, não prometa
+   esse clique na UI; explique a regra pela API.
 
 ### Passo 7 — Troca de persona (4 min)
 
@@ -188,7 +192,7 @@ detalhado em [`diagnostico.md`](./diagnostico.md#3-arquitetura-e-tecnologias).
   renderiza a rota no navegador. Não é erro da aplicação. Para começar, entre
   sempre pela raiz `/`. As três rotas públicas (`/`, `/pesquisa`, `/privacidade`)
   têm HTML prerenderizado com metadados; as privadas são `noindex`.
-- **Token dura 1 hora e não há refresh.** Se a sessão expirar durante a
+- **Token dura 15 minutos e não há refresh.** Se a sessão expirar durante a
   apresentação, faça login novamente (o frontend limpa o armazenamento e volta
   para `/login`).
 - **Não aponte um frontend local para a API de produção.** O CORS só aceita a

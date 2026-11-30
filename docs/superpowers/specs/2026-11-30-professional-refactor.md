@@ -31,7 +31,7 @@ Fazer a aplicação parecer e ser usável como produto profissional **sem invent
 3. **Rotulagem dos mocks:** selo "demonstração"/"dados locais" nas áreas mock, mantendo IDs e e-mails que o verificador exige.
 4. **Prontidão com uma definição só:** compartilhar o mesmo cálculo e explicação entre dashboard e detalhe, sem backend novo.
 5. **Persona autoexplicativa:** aviso visível de que a troca muda só a navegação na demonstração; permissões permanecem por role/Party.
-6. **F feedback do clímax:** substituir `alert`/`confirm` da inspeção por estados inline reutilizando `ErrorState`/`SubmitButton`; seletores para status/tipo nos formulários (validação apenas no write path).
+6. **Feedback do clímax:** substituir `alert`/`confirm` da inspeção por estados inline reutilizando `ErrorState`/`SubmitButton`; seletores para status/tipo nos formulários (validação apenas no write path).
 7. **Acessibilidade e estados:** foco visível, `aria-expanded`/`aria-controls`, skip link, `aria-live` para loading/erro, `prefers-reduced-motion`, contraste com `#102a43`; usar `ErrorState` nos viewmodels centrais.
 8. **Baseline de testes:** testes Node sem dependência nova para helpers puros do frontend e step no CI.
 
