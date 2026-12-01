@@ -30,10 +30,12 @@ export default function useDirectorViewModel() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
-  const loadResponses = useCallback(async (nextFilters = filters) => {
+  const loadResponses = useCallback(async (nextFilters = {}) => {
     const data = await getDirectorResponses(nextFilters);
-    setResponses(Array.isArray(data) ? data : []);
-  }, [filters]);
+    const safe = Array.isArray(data) ? data : [];
+    setResponses(safe);
+    return safe;
+  }, []);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
@@ -60,12 +62,18 @@ export default function useDirectorViewModel() {
 
   useEffect(() => {
     loadAll();
-  }, [loadAll]);
+  }, []); // carrega uma vez; filtros atualizam só a lista de respostas
 
-  const applyFilters = useCallback((nextFilters) => {
-    setFilters(nextFilters);
-    setError("");
-  }, []);
+  const applyFilters = useCallback(
+    (nextFilters) => {
+      setFilters(nextFilters);
+      setError("");
+      loadResponses(nextFilters).catch((err) => {
+        setError(err.message || "Não foi possível filtrar as respostas.");
+      });
+    },
+    [loadResponses],
+  );
 
   const saveResponse = useCallback(
     async (id, payload) => {
