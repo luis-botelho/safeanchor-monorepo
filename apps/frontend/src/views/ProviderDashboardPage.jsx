@@ -83,6 +83,11 @@ export default function ProviderDashboardPage() {
         }
       />
 
+      <div className="alert alert--spaced" role="status">
+        Dados de demonstração: solicitações, avaliações e oportunidades são
+        simulados localmente, sem chamadas à API.
+      </div>
+
       <div className="grid grid--4" style={{ marginBottom: 20 }}>
         <StatCard
           label="Solicitações pendentes"
@@ -92,7 +97,13 @@ export default function ProviderDashboardPage() {
           hint="aguardando orçamento"
         />
         <StatCard label="Em andamento" value={active.length} icon="wrench" tone="warning" />
-        <StatCard label="Oportunidades em aberto" value="3" icon="users" tone="accent" hint="2 com match ideal" />
+        <StatCard
+          label="Oportunidades em aberto"
+          value="3"
+          icon="users"
+          tone="accent"
+          hint="dados de demonstração"
+        />
         <StatCard
           label="Avaliação média"
           value={provider.rating.toFixed(1)}

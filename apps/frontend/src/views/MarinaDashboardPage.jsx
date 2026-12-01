@@ -110,6 +110,11 @@ export default function MarinaDashboardPage() {
         }
       />
 
+      <div className="alert alert--spaced" role="status">
+        Dados de demonstração: ocupação, equipe, agenda e operação são
+        simulados localmente, sem chamadas à API.
+      </div>
+
       <nav className="subnav" aria-label="Visão da marina">
         {marinaTabs.map((tab) => (
           <NavLink

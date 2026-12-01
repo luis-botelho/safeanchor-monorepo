@@ -20,7 +20,7 @@ const choices = [
     description:
       "Conheça o SafeAnchor funcionando com dados de exemplo: frota, manutenção, orçamento e prestadores.",
     action: "Entrar na demo",
-    meta: "Não precisa criar conta",
+    meta: "Use uma conta de demonstração",
     featured: false,
   },
 ];

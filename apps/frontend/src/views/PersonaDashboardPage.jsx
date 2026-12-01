@@ -5,14 +5,26 @@ import MarinaDashboardPage from "./MarinaDashboardPage";
 
 export default function PersonaDashboardPage() {
   const { user } = useAuth();
+  const isDemoPersona =
+    user?.persona === "SERVICE_PROVIDER" || user?.persona === "MARINA";
+
+  let dashboard = <DashboardPage />;
 
   if (user?.persona === "SERVICE_PROVIDER") {
-    return <ProviderDashboardPage />;
+    dashboard = <ProviderDashboardPage />;
+  } else if (user?.persona === "MARINA") {
+    dashboard = <MarinaDashboardPage />;
   }
 
-  if (user?.persona === "MARINA") {
-    return <MarinaDashboardPage />;
-  }
-
-  return <DashboardPage />;
+  return (
+    <>
+      {isDemoPersona && (
+        <div className="alert" role="status" style={{ marginBottom: 16 }}>
+          Perfil de demonstração: trocar de persona altera apenas a navegação.
+          Permissões continuam definidas por papel (role) e vínculo (Party).
+        </div>
+      )}
+      {dashboard}
+    </>
+  );
 }

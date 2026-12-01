@@ -78,7 +78,7 @@ export default function DashboardPage() {
           value={`${data.readiness.total}%`}
           icon="dashboard"
           tone={data.readiness.total >= 80 ? "primary" : "warning"}
-          hint={`${data.issues.count}/${data.vessels.length} abaixo de 80%`}
+          hint={`${data.issues.count}/${data.vessels.length} abaixo de 80% · cálculo local`}
         />
         <StatCard
           label="Manutenções em aberto"

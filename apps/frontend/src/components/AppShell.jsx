@@ -209,7 +209,7 @@ export default function AppShell() {
 
         <div className="app-shell__footer">
           <span className="app-shell__version">
-            SafeAnchor · dados sincronizados com a API
+            SafeAnchor · dados reais e demonstração
           </span>
           <Link className="app-shell__privacy" to="/privacidade">
             Privacidade e LGPD
