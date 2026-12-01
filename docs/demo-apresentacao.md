@@ -117,10 +117,7 @@ Mostre os cartões de frota, manutenções e documentos. Números esperados:
    inspeção**. O certificado aparece quando nenhum item estiver reprovado.
 4. **Com item reprovado, a conclusão é permitida pelo backend** (`POST
    /inspections/:id/complete`): a inspeção fica concluída **sem certificado**
-   (`certificate: null`). Use isso para explicar a regra de conformidade. O
-   frontend ainda desabilita **Concluir inspeção** nesse caso e mostra um aviso
-   pedindo correção — será corrigido na Task 3 do refactor. Até lá, não prometa
-   esse clique na UI; explique a regra pela API.
+   (`certificate: null`). Use isso para explicar a regra de conformidade.
 
 ### Passo 7 — Troca de persona (4 min)
 
