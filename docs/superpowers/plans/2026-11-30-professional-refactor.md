@@ -85,3 +85,17 @@ Commit: `test(frontend): add dependency-free node test baseline`.
 ## Ordem e fechamento
 
 Tasks 1→2→3→4→5→6→6b→7→8→9→10, uma por subagente com revisão logo após. Ao final: build, backend test, verify:local, `git diff --check`, revisão ampla da branch e PR `feat/professional-refactor` → `develop`. `npm.cmd run verify:demo` somente após deploy.
+
+## Status em 2026-12-01
+
+Concluídas: 1, 2, 3, 5, 6, 6b, 7, 8, 9 e 10.
+
+Task 4 não executada por decisão de recorte: `PreventiveMaintenancesPage`,
+`ChecklistTemplatesPage`, `ChecklistExecutionsPage`, `MaintenanceDashboardPage` e
+as páginas de histórico não têm `PageHeader` nem estilo BEM (usam `<p>` de erro e
+`<main>` cru). Expor essas telas agora pioraria a percepção de acabamento; ficam
+como débito de design para uma task própria, junto do roteiro de navegação.
+
+Fora de escopo por exigirem task de segurança: replay de nonce da pesquisa,
+rate limit em múltiplas instâncias e ADMIN promovendo DIRECTOR.
+
