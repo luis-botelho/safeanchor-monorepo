@@ -1,4 +1,5 @@
 import LoadingFallback from "../components/LoadingFallback";
+import ErrorState from "../components/ErrorState";
 import { useParams } from "react-router-dom";
 
 import {
@@ -20,6 +21,7 @@ export default function InspectionDetailPage() {
     inspection,
     isLoading,
     error,
+    load,
     updateChecklist,
     completeInspection,
     cancelInspection,
@@ -30,7 +32,13 @@ export default function InspectionDetailPage() {
   }
 
   if (error || !inspection) {
-    return <p>{error || "Inspeção não encontrada."}</p>;
+    return (
+      <ErrorState
+        title="Inspeção indisponível"
+        message={error || "Inspeção não encontrada."}
+        onRetry={load}
+      />
+    );
   }
 
   const completedItems = inspection.checklist.filter(

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
@@ -16,8 +16,11 @@ export default function DashboardPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  const load = useCallback(() => {
     let active = true;
+
+    setError("");
+    setData(null);
 
     getDashboard()
       .then((result) => {
@@ -32,8 +35,10 @@ export default function DashboardPage() {
     };
   }, []);
 
+  useEffect(() => load(), [load]);
+
   if (error) {
-    return <ErrorState title="Dashboard indisponível" message={error} />;
+    return <ErrorState title="Dashboard indisponível" message={error} onRetry={load} />;
   }
 
   if (!data) {

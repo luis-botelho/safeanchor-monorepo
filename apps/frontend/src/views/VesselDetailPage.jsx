@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { getVessel } from "../services/vesselService";
@@ -24,59 +24,61 @@ export default function VesselDetailPage() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    let cancelled = false;
+  const cancelledRef = useRef(false);
 
-    async function load() {
-      try {
-        setIsLoading(true);
-        setError("");
+  const load = useCallback(async () => {
+    cancelledRef.current = false;
 
-        const loadedVessel = await getVessel(id);
+    try {
+      setIsLoading(true);
+      setError("");
 
-        if (cancelled) return;
+      const loadedVessel = await getVessel(id);
 
-        if (!loadedVessel) {
-          setError("Embarcação não encontrada.");
-          return;
-        }
+      if (cancelledRef.current) return;
 
-        const [records, docs] = await Promise.all([
-          getMaintenancesByVesselId(id),
-          getDocumentsByVessel(id),
-        ]);
-
-        if (cancelled) return;
-
-        setVessel(loadedVessel);
-        setMaintenances(records);
-        setDocuments(docs);
-
-        if (loadedVessel.marinaId) {
-          setMarina(await getMarinaById(loadedVessel.marinaId));
-        }
-      } catch (error) {
-        if (!cancelled) {
-          setError(error.message || "Não foi possível carregar a embarcação.");
-        }
-      } finally {
-        if (!cancelled) setIsLoading(false);
+      if (!loadedVessel) {
+        setError("Embarcação não encontrada.");
+        return;
       }
-    }
 
+      const [records, docs] = await Promise.all([
+        getMaintenancesByVesselId(id),
+        getDocumentsByVessel(id),
+      ]);
+
+      if (cancelledRef.current) return;
+
+      setVessel(loadedVessel);
+      setMaintenances(records);
+      setDocuments(docs);
+
+      if (loadedVessel.marinaId) {
+        setMarina(await getMarinaById(loadedVessel.marinaId));
+      }
+    } catch (error) {
+      if (!cancelledRef.current) {
+        setError(error.message || "Não foi possível carregar a embarcação.");
+      }
+    } finally {
+      if (!cancelledRef.current) setIsLoading(false);
+    }
+  }, [id]);
+
+  useEffect(() => {
     load();
 
     return () => {
-      cancelled = true;
+      cancelledRef.current = true;
     };
-  }, [id]);
+  }, [load]);
 
   if (isLoading) {
     return <DetailSkeleton label="Carregando embarcação" />;
   }
 
   if (error) {
-    return <ErrorState title="Embarcação indisponível" message={error} />;
+    return <ErrorState title="Embarcação indisponível" message={error} onRetry={load} />;
   }
 
   const status = getVesselStatus(vessel.status);

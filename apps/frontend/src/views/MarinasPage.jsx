@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { getMarinas } from "../services/marinaService";
@@ -19,8 +19,11 @@ export default function MarinasPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  const load = useCallback(() => {
     let active = true;
+
+    setIsLoading(true);
+    setError("");
 
     getMarinas()
       .then((list) => {
@@ -38,12 +41,14 @@ export default function MarinasPage() {
     };
   }, []);
 
+  useEffect(() => load(), [load]);
+
   if (isLoading) {
     return <LoadingFallback label="Carregando marinas" />;
   }
 
   if (error) {
-    return <ErrorState title="Marinas indisponíveis" message={error} />;
+    return <ErrorState title="Marinas indisponíveis" message={error} onRetry={load} />;
   }
 
   return (

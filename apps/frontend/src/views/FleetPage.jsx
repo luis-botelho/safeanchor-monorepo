@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { getFleetVessels, getVesselStatus } from "../services/vesselService";
@@ -15,8 +15,11 @@ export default function FleetPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  const load = useCallback(() => {
     let active = true;
+
+    setIsLoading(true);
+    setError("");
 
     getFleetVessels()
       .then((list) => {
@@ -34,12 +37,14 @@ export default function FleetPage() {
     };
   }, []);
 
+  useEffect(() => load(), [load]);
+
   if (isLoading) {
     return <VesselGridSkeleton count={3} />;
   }
 
   if (error) {
-    return <ErrorState title="Não foi possível carregar a frota" message={error} />;
+    return <ErrorState title="Não foi possível carregar a frota" message={error} onRetry={load} />;
   }
 
   return (

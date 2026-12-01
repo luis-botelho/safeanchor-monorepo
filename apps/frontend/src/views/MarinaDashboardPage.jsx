@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
@@ -23,6 +23,7 @@ import StatCard from "../components/StatCard";
 import StatusBadge from "../components/StatusBadge";
 import Avatar from "../components/Avatar";
 import Icon from "../components/Icon";
+import ErrorState from "../components/ErrorState";
 import { DashboardSkeleton } from "../components/PageSkeletons";
 
 const marinaTabs = [
@@ -49,9 +50,11 @@ export default function MarinaDashboardPage() {
   const [operations, setOperations] = useState([]);
   const [received, setReceived] = useState([]);
   const [published, setPublished] = useState(0);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    async function load() {
+  const load = useCallback(async () => {
+    setError("");
+    try {
       setMarina(await getMarinaById(marinaId));
       setFleet(await getFleetVessels());
       setTeam(await getTeamByMarina(marinaId));
@@ -61,10 +64,24 @@ export default function MarinaDashboardPage() {
       setOperations(await getMarinaOperations(marinaId));
       setReceived(await getReceivedRequestsForMarina(marinaId));
       setPublished(await getPublishedCatalogCount());
+    } catch (err) {
+      setError(err.message || "Não foi possível carregar a visão da marina.");
     }
-
-    load();
   }, [marinaId]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  if (error) {
+    return (
+      <ErrorState
+        title="Visão da marina indisponível"
+        message={error}
+        onRetry={load}
+      />
+    );
+  }
 
   if (!marina) {
     return <DashboardSkeleton label="Carregando visão da marina..." />;

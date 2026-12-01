@@ -17,22 +17,24 @@ export function useInspectionsViewModel() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    async function load() {
-      try {
-        setIsLoading(true);
-        const data = await getInspections();
-        setInspections(data);
-      } catch (error) {
-        setError(error.message || "Não foi possível carregar as inspeções.");
-      } finally {
-        setIsLoading(false);
-      }
+  const load = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      setError("");
+      const data = await getInspections();
+      setInspections(data);
+    } catch (error) {
+      setError(error.message || "Não foi possível carregar as inspeções.");
+    } finally {
+      setIsLoading(false);
     }
-    load();
   }, []);
 
-  return { inspections, isLoading, error };
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  return { inspections, isLoading, error, load };
 }
 
 export function useInspectionDetailViewModel(id) {
@@ -40,21 +42,23 @@ export function useInspectionDetailViewModel(id) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  const load = useCallback(async () => {
     if (!id) return;
-    async function load() {
-      try {
-        setIsLoading(true);
-        const data = await getInspectionById(id);
-        setInspection(data);
-      } catch (error) {
-        setError(error.message || "Não foi possível carregar a inspeção.");
-      } finally {
-        setIsLoading(false);
-      }
+    try {
+      setIsLoading(true);
+      setError("");
+      const data = await getInspectionById(id);
+      setInspection(data);
+    } catch (error) {
+      setError(error.message || "Não foi possível carregar a inspeção.");
+    } finally {
+      setIsLoading(false);
     }
-    load();
   }, [id]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const handleUpdateChecklist = useCallback(
     async (itemIndex, status, notes) => {
@@ -96,6 +100,7 @@ export function useInspectionDetailViewModel(id) {
     inspection,
     isLoading,
     error,
+    load,
     updateChecklist: handleUpdateChecklist,
     completeInspection: handleComplete,
     cancelInspection: handleCancel,
