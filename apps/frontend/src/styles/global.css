@@ -4151,8 +4151,8 @@ textarea {
   height: 52px;
   margin-bottom: 16px;
   border-radius: 14px;
-  background: var(--success-bg);
-  color: var(--success-fg);
+  background: var(--info-bg);
+  color: var(--info-fg);
 }
 
 .consent-gate__options {
@@ -4283,12 +4283,14 @@ textarea {
   margin: 0 0 16px;
   color: var(--muted);
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .director-answers {
   display: grid;
   gap: 10px;
   margin-bottom: 20px;
+  line-height: 1.45;
 }
 
 .director-answers > div {
@@ -4319,6 +4321,7 @@ textarea {
   border-radius: 6px;
   background: var(--bg-subtle, #f5f7f8);
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -4814,6 +4817,7 @@ textarea {
   background: var(--info-bg);
   color: var(--info-fg);
   font-size: 13px;
+  line-height: 1.45;
 }
 
 .alert--spaced {
