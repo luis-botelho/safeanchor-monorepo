@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import Icon from "../components/Icon";
@@ -102,15 +102,37 @@ function ConsentGate({ onDecide }) {
 function OptionList({ question, answers, onSingle, onMulti }) {
   const selected = answers[question.id] || [];
 
+  function handleRadioKeyDown(event, index) {
+    const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+    if (!keys.includes(event.key)) return;
+    event.preventDefault();
+
+    const radios = Array.from(
+      event.currentTarget.parentElement.querySelectorAll('[role="radio"]'),
+    );
+    let next = index;
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = radios.length - 1;
+    else if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = (index + 1) % radios.length;
+    } else {
+      next = (index - 1 + radios.length) % radios.length;
+    }
+
+    radios[next]?.focus();
+    onSingle(question.options[next].value);
+  }
+
   return (
     <div
       className="survey__options"
       role={question.type === "single" ? "radiogroup" : "group"}
       aria-label={question.question}
     >
-      {question.options.map((option) => {
+      {question.options.map((option, index) => {
         const checked = selected.includes(option.value);
         const single = question.type === "single";
+        const radioTabIndex = checked || (!selected.length && index === 0) ? 0 : -1;
 
         return (
           <button
@@ -119,6 +141,10 @@ function OptionList({ question, answers, onSingle, onMulti }) {
             className={`select-card survey__option${checked ? " select-card--checked" : ""}`}
             role={single ? "radio" : "checkbox"}
             aria-checked={checked}
+            tabIndex={single ? radioTabIndex : undefined}
+            onKeyDown={
+              single ? (event) => handleRadioKeyDown(event, index) : undefined
+            }
             onClick={() => (single ? onSingle(option.value) : onMulti(option.value))}
           >
             {single ? (
@@ -420,23 +446,6 @@ export default function ResearchPage() {
   }
 
   const { current, index, total, isLast } = model;
-
-  /* Reexecuta só quando a resposta da pergunta atual muda de fato. */
-  const answerKey = current
-    ? JSON.stringify([
-        model.answers[current.id] || null,
-        model.answers[`${current.id}__other`] || null,
-      ])
-    : "";
-
-  useEffect(() => {
-    if (!consent) return;
-    if (!current || current.type !== "single" || current.hasOther) return;
-    if (!model.answered(current) || !model.canContinue) return;
-
-    const timer = setTimeout(model.goNext, 300);
-    return () => clearTimeout(timer);
-  }, [answerKey, consent]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!consent) {
     return <ConsentGate onDecide={decideConsent} />;

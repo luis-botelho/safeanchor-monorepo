@@ -17,7 +17,11 @@ export default function DocumentForm({ title, viewModel, onSuccess, button }) {
     >
       <h1 className="vessel-hero__title">{title}</h1>
 
+      <label className="field__label" htmlFor="doc-vessel">
+        Embarcação
+      </label>
       <select
+        id="doc-vessel"
         className="select"
         value={viewModel.vesselId}
         onChange={(event) => viewModel.setVesselId(event.target.value)}
@@ -30,7 +34,11 @@ export default function DocumentForm({ title, viewModel, onSuccess, button }) {
         ))}
       </select>
 
+      <label className="field__label" htmlFor="doc-name">
+        Nome
+      </label>
       <input
+        id="doc-name"
         className="input"
         type="text"
         placeholder="Nome (ex.: Seguro da embarcação)"
@@ -38,7 +46,11 @@ export default function DocumentForm({ title, viewModel, onSuccess, button }) {
         onChange={(event) => viewModel.setName(event.target.value)}
       />
 
+      <label className="field__label" htmlFor="doc-category">
+        Categoria
+      </label>
       <select
+        id="doc-category"
         className="select"
         value={viewModel.category}
         onChange={(event) => viewModel.setCategory(event.target.value)}
@@ -51,7 +63,11 @@ export default function DocumentForm({ title, viewModel, onSuccess, button }) {
         ))}
       </select>
 
+      <label className="field__label" htmlFor="doc-number">
+        Número do documento
+      </label>
       <input
+        id="doc-number"
         className="input"
         type="text"
         placeholder="Número do documento"
@@ -78,7 +94,11 @@ export default function DocumentForm({ title, viewModel, onSuccess, button }) {
         />
       </div>
 
+      <label className="field__label" htmlFor="doc-provider">
+        Órgão ou prestador (opcional)
+      </label>
       <input
+        id="doc-provider"
         className="input"
         type="text"
         placeholder="Órgão ou prestador (opcional)"
@@ -92,7 +112,11 @@ export default function DocumentForm({ title, viewModel, onSuccess, button }) {
         busyLabel="Salvando..."
       />
 
-      {viewModel.error && <p className="field__error">{viewModel.error}</p>}
+      {viewModel.error && (
+        <p className="field__error" role="alert">
+          {viewModel.error}
+        </p>
+      )}
       {viewModel.successMessage && (
         <p className="badge badge--success">{viewModel.successMessage}</p>
       )}

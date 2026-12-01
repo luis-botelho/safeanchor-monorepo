@@ -71,7 +71,11 @@ export default function NewInspectionPage() {
           <div className="section-title">
             <h2>Embarcação</h2>
           </div>
+          <label className="field__label" htmlFor="inspection-vessel">
+            Embarcação
+          </label>
           <select
+            id="inspection-vessel"
             className="input"
             value={vesselId}
             onChange={(e) => setVesselId(e.target.value)}
@@ -96,6 +100,7 @@ export default function NewInspectionPage() {
                 key={t.value}
                 type="button"
                 className={`btn btn--sm ${type === t.value ? "btn--primary" : "btn--ghost"}`}
+                aria-pressed={type === t.value}
                 onClick={() => setType(t.value)}
               >
                 {t.label}
@@ -109,22 +114,34 @@ export default function NewInspectionPage() {
             <h2>Data e horário</h2>
           </div>
           <div style={{ display: "flex", gap: 12 }}>
-            <input
-              className="input"
-              type="date"
-              value={scheduledDate}
-              onChange={(e) => setScheduledDate(e.target.value)}
-              required
-              style={{ flex: 1 }}
-            />
-            <input
-              className="input"
-              type="time"
-              value={scheduledTime}
-              onChange={(e) => setScheduledTime(e.target.value)}
-              required
-              style={{ flex: 1 }}
-            />
+            <div style={{ flex: 1 }}>
+              <label className="field__label" htmlFor="inspection-date">
+                Data
+              </label>
+              <input
+                id="inspection-date"
+                className="input"
+                type="date"
+                value={scheduledDate}
+                onChange={(e) => setScheduledDate(e.target.value)}
+                required
+                style={{ width: "100%" }}
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <label className="field__label" htmlFor="inspection-time">
+                Horário
+              </label>
+              <input
+                id="inspection-time"
+                className="input"
+                type="time"
+                value={scheduledTime}
+                onChange={(e) => setScheduledTime(e.target.value)}
+                required
+                style={{ width: "100%" }}
+              />
+            </div>
           </div>
         </div>
 
@@ -132,7 +149,11 @@ export default function NewInspectionPage() {
           <div className="section-title">
             <h2>Inspetor</h2>
           </div>
+          <label className="field__label" htmlFor="inspection-inspector">
+            Inspetor responsável
+          </label>
           <input
+            id="inspection-inspector"
             className="input"
             placeholder="Nome do inspetor responsável"
             value={inspector}
@@ -145,7 +166,11 @@ export default function NewInspectionPage() {
           <div className="section-title">
             <h2>Observações</h2>
           </div>
+          <label className="field__label" htmlFor="inspection-notes">
+            Observações
+          </label>
           <textarea
+            id="inspection-notes"
             className="input"
             placeholder="Detalhes sobre a inspeção..."
             value={notes}
@@ -154,6 +179,12 @@ export default function NewInspectionPage() {
             style={{ resize: "vertical" }}
           />
         </div>
+
+        {(!vesselId || !scheduledDate || !scheduledTime || !inspector) && (
+          <p className="field__hint">
+            Preencha embarcação, data, horário e inspetor para agendar.
+          </p>
+        )}
 
         <div style={{ marginTop: 18, display: "flex", gap: 10 }}>
           <SubmitButton
