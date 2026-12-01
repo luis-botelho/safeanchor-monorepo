@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import Avatar from "./Avatar";
@@ -165,9 +165,31 @@ function navFor(user) {
 export default function AppShell() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const mainRef = useRef(null);
+  const menuButtonRef = useRef(null);
 
   const navSections = navFor(user);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    mainRef.current?.focus();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   function handleLogout() {
     logout();
@@ -176,7 +198,11 @@ export default function AppShell() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
       <aside
+        id="app-sidebar"
         className={`app-shell__sidebar ${menuOpen ? "app-shell__sidebar--open" : ""}`}
       >
         <div className="app-shell__brand">
@@ -218,15 +244,23 @@ export default function AppShell() {
       </aside>
 
       {menuOpen && (
-        <div className="app-shell__backdrop" onClick={() => setMenuOpen(false)} />
+        <button
+          type="button"
+          className="app-shell__backdrop"
+          aria-label="Fechar menu"
+          onClick={() => setMenuOpen(false)}
+        />
       )}
 
       <div className="app-shell__main">
         <header className="topbar">
           <button
+            ref={menuButtonRef}
             className="topbar__menu"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label="Abrir menu"
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
+            aria-controls="app-sidebar"
           >
             <Icon name="menu" size={22} />
           </button>
@@ -251,7 +285,12 @@ export default function AppShell() {
           </div>
         </header>
 
-        <main className="app-shell__content">
+        <main
+          id="conteudo"
+          ref={mainRef}
+          className="app-shell__content"
+          tabIndex={-1}
+        >
           <Outlet />
         </main>
       </div>

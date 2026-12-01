@@ -23,7 +23,11 @@ export default function DirectorAuditPage() {
         subtitle="Registro mínimo de quem alterou usuários ou respostas. Senhas e tokens nunca entram na auditoria."
       />
 
-      {model.error && <p className="alert alert--error">{model.error}</p>}
+      {model.error && (
+        <p className="alert alert--error" role="alert">
+          {model.error}
+        </p>
+      )}
 
       <section className="card director-panel">
         {model.actions.length === 0 ? (
@@ -33,12 +37,16 @@ export default function DirectorAuditPage() {
         ) : (
           <div className="table-wrap">
             <table className="table">
+              <caption className="sr-only">
+                Histórico de alterações: quando, ação, alvo e detalhes antes e
+                depois.
+              </caption>
               <thead>
                 <tr>
-                  <th>Quando</th>
-                  <th>Ação</th>
-                  <th>Alvo</th>
-                  <th>Detalhes</th>
+                  <th scope="col">Quando</th>
+                  <th scope="col">Ação</th>
+                  <th scope="col">Alvo</th>
+                  <th scope="col">Detalhes</th>
                 </tr>
               </thead>
               <tbody>

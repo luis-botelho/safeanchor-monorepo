@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   buildWhatsappUrl,
@@ -11,6 +11,24 @@ const greeting =
 
 export default function WhatsAppButton() {
   const [open, setOpen] = useState(false);
+  const ctaRef = useRef(null);
+  const fabRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    ctaRef.current?.focus();
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        fabRef.current?.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   if (!hasWhatsappTarget()) {
     return null;
@@ -20,6 +38,7 @@ export default function WhatsAppButton() {
     <div className="whatsapp-widget">
       {open && (
         <div
+          id="whatsapp-card"
           className="whatsapp-widget__card"
           role="dialog"
           aria-label="Contato pelo WhatsApp"
@@ -40,6 +59,7 @@ export default function WhatsAppButton() {
           </p>
 
           <a
+            ref={ctaRef}
             className="whatsapp-widget__cta"
             href={buildWhatsappUrl(greeting)}
             target="_blank"
@@ -52,6 +72,7 @@ export default function WhatsAppButton() {
       )}
 
       <button
+        ref={fabRef}
         type="button"
         className={`whatsapp-widget__fab${open ? " whatsapp-widget__fab--open" : ""}`}
         onClick={() => setOpen((value) => !value)}
@@ -59,6 +80,7 @@ export default function WhatsAppButton() {
           open ? "Fechar contato pelo WhatsApp" : "Abrir contato pelo WhatsApp"
         }
         aria-expanded={open}
+        aria-controls="whatsapp-card"
       >
         {open ? (
           <span className="whatsapp-widget__close" aria-hidden="true">

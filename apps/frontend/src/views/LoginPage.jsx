@@ -16,6 +16,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [demoNotice, setDemoNotice] = useState("");
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -125,6 +126,9 @@ export default function LoginPage() {
               <p className="demo-access__hint">
                 Escolha um perfil para preencher o login e percorrer o fluxo completo.
               </p>
+              <p className="sr-only" role="status">
+                {demoNotice}
+              </p>
               <div className="demo-access__list">
                 {personasForDemo.map((account) => (
                   <button
@@ -135,6 +139,7 @@ export default function LoginPage() {
                       setEmail(account.email);
                       setPassword(account.password);
                       setError("");
+                      setDemoNotice(`Credenciais de ${account.label} preenchidas.`);
                     }}
                   >
                     <span className="demo-access__icon">
