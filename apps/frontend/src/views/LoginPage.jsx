@@ -30,7 +30,8 @@ export default function LoginPage() {
     try {
       setIsLoading(true);
       const profile = await login(email, password);
-      navigate(profile.roleKey === "DIRECTOR" ? "/director" : "/dashboard");
+      const isDirectorArea = ["DIRECTOR", "ADMIN"].includes(profile.roleKey);
+      navigate(isDirectorArea ? "/director" : "/dashboard");
     } catch (err) {
       setError(err.message || "Não foi possível entrar. Tente novamente.");
     } finally {
