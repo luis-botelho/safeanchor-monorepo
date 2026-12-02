@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 
 import { createApp } from "../src/app.js";
 import { JWT_AUDIENCE, JWT_ISSUER } from "../src/lib/jwtConfig.js";
+import { getActivity } from "../src/services/activityService.js";
 
 process.env.JWT_SECRET ||= "test-secret-with-at-least-32-characters";
 
@@ -159,4 +160,39 @@ test("activity API isola por Party e limita o resultado", async (t) => {
   const limited = await fetch(`${baseUrl}/activity?limit=1`, { headers });
 
   assert.equal((await limited.json()).length, 1);
+});
+
+test("activity sem data devolve occurredAt vazio e mantém empates estáveis", async () => {
+  const vessel = { id: "ves-1", name: "Mar Azul" };
+  const db = {
+    maintenance: {
+      findMany: async () => [
+        { id: "mnt-a", vesselId: "ves-1", title: "A", date: "2026-08-27", status: "Pendente", vessel },
+        { id: "mnt-b", vesselId: "ves-1", title: "B", date: "2026-08-27", status: "Pendente", vessel },
+        { id: "mnt-c", vesselId: "ves-1", title: "C", date: "", status: "Pendente", vessel },
+      ],
+    },
+    inspection: {
+      findMany: async () => [
+        { id: "insp-sem-data", vesselId: "ves-1", type: "safety", status: "SCHEDULED", inspector: "Carlos", vessel },
+      ],
+    },
+    document: { findMany: async () => [] },
+  };
+
+  const events = await getActivity({ isAdmin: true }, { db });
+
+  // Empate por data mantém a ordem de entrada e eventos sem data vão para o fim.
+  assert.deepEqual(
+    events.map((event) => event.id),
+    [
+      "maintenance:mnt-a",
+      "maintenance:mnt-b",
+      "maintenance:mnt-c",
+      "inspection:insp-sem-data",
+    ],
+  );
+
+  assert.equal(events[2].occurredAt, "");
+  assert.equal(events[3].occurredAt, "");
 });

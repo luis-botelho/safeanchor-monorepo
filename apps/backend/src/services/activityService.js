@@ -46,7 +46,7 @@ export function toActivityEvents({
       id: `inspection:${record.id}`,
       type: "inspection",
       title: record.type === "safety" ? "Inspeção de segurança" : "Inspeção",
-      occurredAt: record.completedAt || record.scheduledAt,
+      occurredAt: record.completedAt || record.scheduledAt || "",
       status: record.status,
       actor: record.inspector,
       vesselId: record.vesselId,
@@ -93,6 +93,14 @@ export async function getActivity(
 
   return toActivityEvents({ maintenances, inspections, documents })
     // Registros sem data ("" ou ausente) caem no fim: "" ordena antes de tudo no desc.
-    .sort((a, b) => (toSortKey(a.occurredAt) < toSortKey(b.occurredAt) ? 1 : -1))
+    .sort((a, b) => {
+      const keyA = toSortKey(a.occurredAt);
+      const keyB = toSortKey(b.occurredAt);
+
+      // Empate explícito em 0: antisimetria exigida pelo sort, sem depender da engine.
+      if (keyA === keyB) return 0;
+
+      return keyA < keyB ? 1 : -1;
+    })
     .slice(0, normalizeLimit(limit));
 }
