@@ -8,6 +8,7 @@ test("formata datas sem deslocar fuso", () => {
   assert.equal(formatActivityDate("2026-12-10T10:00:00.000Z"), "10/12/2026, 10:00");
   assert.equal(formatActivityDate("27/07/2026"), "27/07/2026");
   assert.equal(formatActivityDate(""), "");
+  assert.equal(formatActivityDate("2026-01-02T"), "02/01/2026");
 });
 
 test("monta item de exibição por tipo de evento", () => {
@@ -59,4 +60,16 @@ test("tipo desconhecido não quebra a renderização", () => {
   assert.deepEqual(item.meta, { label: "Atividade", tone: "neutral", icon: "doc" });
   assert.equal(item.subtitle, "");
   assert.equal(item.time, "02/01/2026");
+});
+
+test("atividade sem data não exibe horário", () => {
+  const item = buildActivityItem({
+    id: "m:1",
+    type: "maintenance",
+    title: "X",
+    status: "",
+    vesselName: "",
+  });
+
+  assert.equal(item.time, "");
 });

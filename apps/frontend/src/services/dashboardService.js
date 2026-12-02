@@ -55,7 +55,7 @@ export async function getDashboard() {
     getUpcomingMaintenance(),
     getDocuments(),
     getInspections(),
-    getActivity(),
+    getActivity().catch(() => null),
   ]);
 
   const vessels = buildReadiness(
@@ -98,7 +98,8 @@ export async function getDashboard() {
     },
     upcomingMaintenance: upcoming.slice(0, 4),
     expiringDocuments: expiring.slice(0, 4),
-    recentActivity: activity.slice(0, 5),
+    recentActivity: (activity || []).slice(0, 5),
+    activityError: activity === null,
     documentsSummary: {
       valid: allDocuments.filter((doc) => doc.status.key === "valido").length,
       expiring: allDocuments.filter((doc) => doc.status.key === "proximo").length,

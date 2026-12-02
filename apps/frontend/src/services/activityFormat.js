@@ -20,7 +20,9 @@ export function formatActivityDate(value) {
 
   if (!date) return "";
 
-  return value.includes("T") ? `${date}, ${value.slice(11, 16)}` : date;
+  const time = value.slice(11, 16);
+
+  return /^\d{2}:\d{2}$/.test(time) ? `${date}, ${time}` : date;
 }
 
 function activityDetail(row) {

@@ -236,7 +236,11 @@ export default function DashboardPage() {
 
             <ActivityList
               items={data.recentActivity}
-              emptyLabel="Nenhuma atividade registrada ainda. Registre uma manutenção ou inspeção."
+              emptyLabel={
+                data.activityError
+                  ? "Não foi possível carregar a atividade agora."
+                  : "Nenhuma atividade registrada ainda. Registre uma manutenção ou inspeção."
+              }
             />
           </section>
         </div>
