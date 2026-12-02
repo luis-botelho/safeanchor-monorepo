@@ -68,6 +68,10 @@ export default function ProviderProfilePage() {
             <p className="page-header__subtitle" style={{ margin: "10px 0 0" }}>
               {provider.bio}
             </p>
+            <p className="page-header__subtitle" style={{ margin: "6px 0 0" }}>
+              Perfil de demonstração: avaliações e histórico são ilustrativos,
+              sem serviço verificado.
+            </p>
           </div>
           <div className="vessel-hero__gauge">
             <Avatar
