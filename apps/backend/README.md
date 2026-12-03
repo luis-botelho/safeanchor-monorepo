@@ -324,6 +324,8 @@ curl http://localhost:3001/vessels \
 | `DELETE` | `/vessels/:id` | Remove embarcacao |
 | `GET` | `/vessels/:id/maintenances` | Manutencoes da embarcacao |
 | `GET` | `/vessels/:id/inspections` | Execucoes de checklist da embarcacao |
+| `GET` | `/vessels/:id/activity` | Linha do tempo da embarcacao (manutencoes, inspecoes, documentos) |
+| `GET` | `/activity` | Linha do tempo do escopo (`limit` 1-50, default 20) |
 | `GET` | `/maintenances` | Lista manutencoes |
 | `POST` | `/maintenances` | Cria manutencao |
 | `GET` | `/maintenances/dashboard` | Dashboard de manutencao |
@@ -509,7 +511,7 @@ que exigem banco real são pulados; os demais rodam com banco em memoria/fake.
   `csp-report.test.js` e `input-validation.test.js` — correcoes da auditoria de
   seguranca
 
-Resultado atual: 37 testes passando e 3 integracoes puladas sem banco (`npm test`).
+Resultado atual: 45 testes no total (42 passando) e 3 integracoes puladas sem banco (`npm test`).
 
 ### Smoke test contra o banco
 

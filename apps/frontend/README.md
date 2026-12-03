@@ -328,7 +328,7 @@ sequencia para abrir a sessao.
 | Checklist execucoes | `checklistExecutionService.js` | `useChecklistExecutionViewModel` | Funcional |
 | Documentos | `documentService.js` | `useCreateDocumentViewModel` | Funcional (sem upload) |
 | Inspecoes | `inspectionService.js` | `useInspectionViewModel` | Funcional |
-| Dashboard | `dashboardService.js` | pagina `DashboardPage` | Dados reais; feed mock |
+| Dashboard | `dashboardService.js` + `activityService.js` | pagina `DashboardPage` | Dados reais; feed derivado de registros |
 | Diretoria | `directorService.js` | `useDirectorViewModel` | Em `develop`: respostas, insights, usuarios e auditoria via API |
 | Pesquisa | `researchService.js` / `researchConsent.js` | `useResearchViewModel` | Em `develop`: captura so com aceite versionado (`2026-11-26`) |
 
@@ -347,7 +347,7 @@ sequencia para abrir a sessao.
 
 > `documentService.js` e `inspectionService.js` adaptam o formato da API ao
 > formato esperado pelas views e calculam status/prontidao no cliente. A API nao
-> fornece um campo `readiness` e o feed de atividades do dashboard tambem e mock.
+> fornece um campo `readiness`; a linha do tempo de atividades usa `GET /activity`.
 > Nos modulos core a fonte e a API de producao; os catalogos da tabela acima
 > leem `src/mock/`/localStorage e nao devem ser apresentados como dados reais.
 

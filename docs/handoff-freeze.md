@@ -212,4 +212,4 @@ que semearam os dados são idempotentes por verificação de existência.
   (Supabase Storage).
 - Restam 3 vulnerabilidades high transitivas do Prisma 7 (`effect`); removê-las
   exigiria downgrade breaking.
-- O feed de atividades do dashboard e a prontidão ainda são calculados no cliente.
+- A prontidão ainda é calculada no cliente; a linha do tempo de atividades já usa registros reais (`GET /activity`).

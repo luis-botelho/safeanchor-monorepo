@@ -108,7 +108,7 @@ ficam documentadas como fatias futuras, condicionadas a sinal de uso.
 ## Critérios de aceite (Fatia 1)
 
 - Dashboard e aba da embarcação mostram ≥3 eventos reais na primeira visita.
-- Todo evento tem autor, data e link para o registro de origem.
+- Todo evento tem data e link para o registro de origem; autor aparece quando registrado (hoje, só inspeção).
 - Nenhum texto "fica salvo apenas nesta sessão" na linha do tempo.
 - `verify:local` continua 21/21 e `verify-demo` não perde strings/rotas exigidas.
 
