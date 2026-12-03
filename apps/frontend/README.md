@@ -258,11 +258,11 @@ Cada conta enxerga dados proprios: `demo@safeanchor.app` e
 2 documents, 1 inspection concluida, 1 preventive e 1 execution. O template
 global e "Checklist de segurança — demo".
 
-API real: auth, vessels, maintenances, documents, inspections,
+API real: auth, vessels, maintenances, documents, inspections, activity,
 preventive-maintenances, checklist templates/executions e research. Mock/localStorage:
 marinas, prestadores, jobs, eventos, viagens, locacoes, marketplace,
-comunidade, academy e IA, além do feed de atividades e do indicador de
-"prontidao" do dashboard (a API nao expoe `readiness`). O roteiro autorizado
+comunidade, academy e IA, além do indicador de "prontidao" do dashboard
+(a API nao expoe `readiness`; a linha do tempo usa `/activity`). O roteiro autorizado
 esta em [`../../docs/demo-apresentacao.md`](../../docs/demo-apresentacao.md).
 
 ---
@@ -328,7 +328,7 @@ sequencia para abrir a sessao.
 | Checklist execucoes | `checklistExecutionService.js` | `useChecklistExecutionViewModel` | Funcional |
 | Documentos | `documentService.js` | `useCreateDocumentViewModel` | Funcional (sem upload) |
 | Inspecoes | `inspectionService.js` | `useInspectionViewModel` | Funcional |
-| Dashboard | `dashboardService.js` | pagina `DashboardPage` | Dados reais; feed mock |
+| Dashboard | `dashboardService.js` + `activityService.js` | pagina `DashboardPage` | Dados reais; feed derivado de registros |
 | Diretoria | `directorService.js` | `useDirectorViewModel` | Em `develop`: respostas, insights, usuarios e auditoria via API |
 | Pesquisa | `researchService.js` / `researchConsent.js` | `useResearchViewModel` | Em `develop`: captura so com aceite versionado (`2026-11-26`) |
 
@@ -347,7 +347,7 @@ sequencia para abrir a sessao.
 
 > `documentService.js` e `inspectionService.js` adaptam o formato da API ao
 > formato esperado pelas views e calculam status/prontidao no cliente. A API nao
-> fornece um campo `readiness` e o feed de atividades do dashboard tambem e mock.
+> fornece um campo `readiness`; a linha do tempo de atividades usa `GET /activity`.
 > Nos modulos core a fonte e a API de producao; os catalogos da tabela acima
 > leem `src/mock/`/localStorage e nao devem ser apresentados como dados reais.
 

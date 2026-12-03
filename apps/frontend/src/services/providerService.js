@@ -1,4 +1,4 @@
-import { providers, providerSpecialities } from "../mock/providers";
+import { providers, providerSpecialities } from "../mock/providers.js";
 
 export async function getProviders() {
   return providers;
@@ -19,7 +19,7 @@ export async function filterProviders({ speciality, location, minRating } = {}) 
     );
   }
 
-  if (location && location !== "Todos") {
+  if (location && location !== "Todas") {
     result = result.filter((provider) =>
       provider.area.toLowerCase().includes(location.toLowerCase()),
     );

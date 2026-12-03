@@ -6,6 +6,8 @@ import { getVesselStatus } from "../services/vesselService";
 import { getMaintenancesByVesselId } from "../services/maintenanceService";
 import { getDocumentsByVessel } from "../services/documentService";
 import { getMarinaById } from "../services/marinaService";
+import { getVesselActivity } from "../services/activityService";
+import ActivityList from "../components/ActivityList";
 import CoverImage from "../components/CoverImage";
 import ReadinessGauge from "../components/ReadinessGauge";
 import StatusBadge from "../components/StatusBadge";
@@ -21,6 +23,8 @@ export default function VesselDetailPage() {
   const [maintenances, setMaintenances] = useState([]);
   const [documents, setDocuments] = useState([]);
   const [marina, setMarina] = useState(null);
+  const [activity, setActivity] = useState([]);
+  const [activityError, setActivityError] = useState(false);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
@@ -42,9 +46,10 @@ export default function VesselDetailPage() {
         return;
       }
 
-      const [records, docs] = await Promise.all([
+      const [records, docs, activityItems] = await Promise.all([
         getMaintenancesByVesselId(id),
         getDocumentsByVessel(id),
+        getVesselActivity(id).catch(() => null),
       ]);
 
       if (cancelledRef.current) return;
@@ -52,6 +57,8 @@ export default function VesselDetailPage() {
       setVessel(loadedVessel);
       setMaintenances(records);
       setDocuments(docs);
+      setActivity(activityItems ?? []);
+      setActivityError(activityItems === null);
 
       if (loadedVessel.marinaId) {
         setMarina(await getMarinaById(loadedVessel.marinaId));
@@ -222,6 +229,20 @@ export default function VesselDetailPage() {
           )}
         </section>
       </div>
+
+      <section className="card card--padding" style={{ marginTop: 18 }}>
+        <div className="section-title">
+          <h2>Atividade</h2>
+        </div>
+        <ActivityList
+          items={activity}
+          emptyLabel={
+            activityError
+              ? "Não foi possível carregar a atividade agora."
+              : "Nenhuma atividade registrada para esta embarcação."
+          }
+        />
+      </section>
     </div>
   );
 }

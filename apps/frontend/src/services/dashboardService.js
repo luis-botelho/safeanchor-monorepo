@@ -2,7 +2,7 @@ import { getFleetVessels } from "./vesselService";
 import { getUpcomingMaintenance } from "./maintenanceService";
 import { getDocuments } from "./documentService";
 import { getInspections } from "./inspectionService";
-import { activities, activityMeta } from "../mock/activity";
+import { getActivity } from "./activityService";
 
 function clampScore(value) {
   return Math.max(0, Math.min(100, value));
@@ -50,11 +50,12 @@ function buildReadiness(vessels, upcoming, documents, inspections) {
 }
 
 export async function getDashboard() {
-  const [loadedVessels, upcoming, allDocuments, inspections] = await Promise.all([
+  const [loadedVessels, upcoming, allDocuments, inspections, activity] = await Promise.all([
     getFleetVessels(),
     getUpcomingMaintenance(),
     getDocuments(),
     getInspections(),
+    getActivity().catch(() => null),
   ]);
 
   const vessels = buildReadiness(
@@ -68,11 +69,6 @@ export async function getDashboard() {
     (document) =>
       document.status.key === "vencido" || document.status.key === "proximo",
   );
-
-  const activityFeed = activities.map((activity) => ({
-    ...activity,
-    meta: activityMeta[activity.type],
-  }));
 
   return {
     fleetOverview: {
@@ -102,7 +98,8 @@ export async function getDashboard() {
     },
     upcomingMaintenance: upcoming.slice(0, 4),
     expiringDocuments: expiring.slice(0, 4),
-    recentActivity: activityFeed,
+    recentActivity: (activity || []).slice(0, 5),
+    activityError: activity === null,
     documentsSummary: {
       valid: allDocuments.filter((doc) => doc.status.key === "valido").length,
       expiring: allDocuments.filter((doc) => doc.status.key === "proximo").length,

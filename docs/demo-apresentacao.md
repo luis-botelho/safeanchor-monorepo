@@ -84,9 +84,9 @@ Mostre os cartões de frota, manutenções e documentos. Números esperados:
 | Documentos | 5 (2 próximos do vencimento: `12/12` e `05/12`) |
 | Inspeções | 4 (3 agendadas, 1 concluída com certificado) |
 
-> O card “prontidão” e o feed de atividades são calculados no cliente e usam
-> dados de exemplo. Diga “indicador de prontidão em elaboração” — a API ainda não
-> expõe `readiness`.
+> O card “prontidão” é calculado no cliente e usa dados de exemplo. Diga
+> “indicador de prontidão em elaboração” — a API ainda não expõe `readiness`.
+> A linha do tempo de atividades usa registros reais (`GET /activity`).
 
 ### Passo 4 — Frota e perfil da embarcação (5 min)
 
@@ -175,7 +175,7 @@ pintura). Marina: Renata Almeida (Marina Costa Azul).
 | Manutenção e dashboard (`/maintenances`) | Solicitações de serviço e jobs |
 | Documentos (`/documents`) | Eventos, comunidade, marketplace |
 | Inspeções, checklist e certificado | Viagens, locações de barco, Academy, IA |
-| Manutenção preventiva, templates e execuções de checklist | Feed de atividades e “prontidão” do dashboard |
+| Manutenção preventiva, templates e execuções de checklist | “Prontidão” do dashboard |
 | Pesquisa com aceite (`ResearchResponse`), Resend e rotas `/director/*` | Resumo da pesquisa quando o usuário recusa a captura; WhatsApp manual |
 
 A distinção está nos services: `apps/frontend/src/services/` contém tanto

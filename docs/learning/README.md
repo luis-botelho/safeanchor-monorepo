@@ -87,7 +87,7 @@ apps/
 ## O que ainda é mock ou está pendente
 
 - Catálogos: marinas, prestadores, jobs, community, eventos, trips, academy e IA.
-- Feed de atividades do dashboard e cálculo de prontidão no cliente.
+- Feed de atividades do dashboard derivado de registros reais (`/activity`); cálculo de prontidão no cliente.
 - Upload de arquivos de documentos (Supabase Storage).
 - Refresh token e documentação OpenAPI.
 - Testes automatizados no frontend (não há script de lint).

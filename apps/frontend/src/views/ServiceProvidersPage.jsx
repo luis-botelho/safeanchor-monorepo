@@ -29,7 +29,7 @@ export default function ServiceProvidersPage() {
       <PageHeader
         eyebrow="Rede de serviços"
         title="Prestadores"
-        subtitle="Encontre profissionais avaliados pela comunidade náutica para manter sua frota em dia."
+        subtitle="Encontre profissionais para manter sua frota em dia."
         actions={
           <Link className="btn btn--primary" to="/service-requests/new">
             Solicitar serviço
@@ -73,6 +73,10 @@ export default function ServiceProvidersPage() {
             ))}
           </select>
         </div>
+      </div>
+
+      <div className="alert" role="status" style={{ marginBottom: 16 }}>
+        Demonstração: prestadores, avaliações e disponibilidade são dados ilustrativos e não representam serviço verificado.
       </div>
 
       {providers.length === 0 ? (

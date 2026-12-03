@@ -2,7 +2,7 @@ import prisma from "../lib/prisma.js";
 
 export const isAdmin = (user) => user?.role === "ADMIN";
 
-export const getAccessScope = async (user) => {
+export const getAccessScope = async (user, db = prisma) => {
   if (isAdmin(user)) {
     return {
       isAdmin: true,
@@ -11,7 +11,7 @@ export const getAccessScope = async (user) => {
     };
   }
 
-  const memberships = await prisma.membership.findMany({
+  const memberships = await db.membership.findMany({
     where: {
       userId: user.userId,
     },

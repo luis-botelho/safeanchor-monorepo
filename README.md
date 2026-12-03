@@ -128,8 +128,9 @@ envio por Resend; com recusa o resumo fica no navegador. Ver
 inspections, preventive-maintenances, checklist templates/executions, research
 com consentimento e as rotas `/director/*`.
 Marinas, prestadores, jobs, eventos, viagens, locacoes, marketplace, comunidade,
-academy e IA sao catalogos mock/localStorage; o feed de atividades e a
-"prontidao" do dashboard tambem sao mock (a API nao expoe `readiness`). O CORS
+academy e IA sao catalogos mock/localStorage; o feed de atividades deriva de
+manutencoes, inspecoes e documentos (`/activity`), mas a "prontidao" do dashboard
+ainda e calculada no cliente (a API nao expoe `readiness`). O CORS
 de producao aceita somente `https://luis-botelho.github.io`; deep links no Pages
 respondem `404` com o HTML da SPA (comportamento esperado); o JWT dura 15 min,
 fica apenas na memoria da aba e nao ha refresh — ao recarregar, entre novamente. Apresente sempre a producao — o Preview usa um Neon temporario que
@@ -146,7 +147,7 @@ Features definidas no rebaseline 2026 (Features **031–038**):
 | Feature | Nome | Situacao |
 |---|---|---|
 | **031** | Ownership & Access Scope | ✅ backend + escopo aplicado nas rotas core |
-| **032** | Product Shell & Main Dashboard | 🔶 shell e dashboard com dados da API; feed de atividades ainda mock |
+| **032** | Product Shell & Main Dashboard | 🔶 shell e dashboard; feed de atividades derivado de registros reais (`/activity`) |
 | **033** | Vessel Operational Profile | 🔶 perfil com dados reais; prontidão calculada no cliente |
 | **034** | Documents Core | 🔶 API + cadastro/listagem na UI (sem upload/Storage) |
 | **035** | Expiration & Compliance | ✅ status por validade e indicadores no dashboard |
@@ -249,7 +250,7 @@ Mapa das areas de produto e seu estado atual no repositorio.
 | **Safety Checklists** | Templates + execucoes | ✅ Backend + frontend conectados via API |
 | **Inspections** | Agendamento, checklist e certificados | ✅ API + telas de criacao/detalhe conectadas |
 | **Documents & Compliance** | Documentos e vencimentos (Features 034/035) | 🔶 API + cadastro/listagem na UI; sem upload/Storage |
-| **Dashboard** | Prontidao consolidada da frota | 🔶 dados reais; feed de atividades ainda mock |
+| **Dashboard** | Prontidao consolidada da frota | 🔶 dados reais; feed de atividades derivado de manutencoes, inspecoes e documentos |
 | **Marina operations** | Ocupacao, equipe, servicos, reservas, planos | 🔶 Frontend mock apenas |
 | **Marine Academy (treinamento)** | Trilhas e certificados | ⬜ Pos-MVP (Features 021–025) |
 | **Marketplace / Community / Events** | Conexao entre personas e networking | 🔶 Frontend mock apenas |
@@ -319,6 +320,8 @@ PostgreSQL (Supabase)
 | `PUT` / `DELETE` | `/vessels/:id` | Atualiza / remove embarcacao |
 | `GET` | `/vessels/:id/maintenances` | Manutencoes da embarcacao |
 | `GET` | `/vessels/:id/inspections` | Checklists executados na embarcacao |
+| `GET` | `/vessels/:id/activity` | Linha do tempo da embarcacao (manutencoes, inspecoes, documentos) |
+| `GET` | `/activity` | Linha do tempo do escopo (`limit` 1-50, default 20) |
 | `GET` / `POST` | `/maintenances` | Lista / cria manutencoes |
 | `GET` | `/maintenances/dashboard` | Dashboard de manutencao |
 | `GET` / `POST` | `/preventive-maintenances` | Agenda preventiva |
@@ -473,7 +476,7 @@ safeanchor-monorepo/
 - [x] Logging estruturado com pino + redacao de campos sensiveis
 - [x] Prisma + PostgreSQL + migrations versionadas (baseline `0_init` registrada)
 - [x] Seed de desenvolvimento protegido por `ALLOW_DATABASE_SEED`
-- [x] Testes com `node --test`: 37 passando e 3 integracoes puladas sem banco, incluindo controllers/rotas de documentos/inspecoes, `research-consent.test.js`, logout, headers, CSP, rate limit e validacao de entrada
+- [x] Testes com `node --test`: 45 no backend (42 passando; 3 integracoes puladas sem banco) e 11 no frontend, incluindo controllers/rotas de documentos/inspecoes, atividade, `research-consent.test.js`, logout, headers, CSP, rate limit e validacao de entrada
 
 **Frontend (React 19 + Vite, MVVM):**
 
@@ -525,14 +528,14 @@ final fechou 157/157 checks.
 
 ### Known Limitations (verificadas)
 
-- Catalogos (marinas, prestadores, jobs, community, eventos, trips, academy e IA) ainda usam dados mock.
-- O feed de atividades do dashboard ainda e mock.
+- Catalogos (marinas, prestadores, jobs, community, eventos, trips, academy e IA) ainda usam dados mock; a lista de prestadores e rotulada como demonstracao.
+- A linha do tempo de atividades deriva de manutencoes, inspecoes e documentos (`GET /activity`); os demais catalogos seguem mock.
 - Documentos nao tem upload/download de arquivos — a API guarda metadados/URLs.
 - A prontidao e calculada no cliente; a API nao expoe endpoint de `readiness`.
 - O CORS de producao so aceita `https://luis-botelho.github.io`; um frontend local nao deve apontar para a API publica.
 - Deep links no Pages (`/login`, `/pesquisa`, `/privacidade`, `/director/*`) respondem `404` com o HTML da SPA — esperado pelo fallback.
 - O JWT dura 15 min e nao ha refresh; se expirar, ou ao recarregar a pagina, faca login novamente.
-- Nao ha testes automatizados no frontend e nao ha script de lint.
+- Frontend tem testes automatizados (`node --test`) e nao ha script de lint.
 - Restam 3 vulnerabilidades high transitivas do Prisma 7 (`effect`); corrigi-las exigiria downgrade breaking.
 
 ---
@@ -551,7 +554,7 @@ ciclo; pendente: politicas de Storage.
 7. **Core Maritime Domain** — Frota, manutencao, preventiva, checklists, documentos e inspecoes prontos. Proximo: compliance avancado.
 8. **Storage** — Nao iniciado; necessario para upload/download de documentos (Supabase Storage).
 9. **Mobile** — Nao iniciado; mobile polish de checklists (Feature 036) e PWA sao itens futuros.
-10. **Testing** — Backend com 37 testes passando (incluindo documentos/inspecoes, `research-consent.test.js`, logout, headers, CSP, rate limit e validacao); 3 integracoes puladas sem banco. Faltam testes no frontend.
+10. **Testing** — Backend com 45 testes no total (42 passando; inclui documentos/inspecoes, atividade, `research-consent.test.js`, logout, headers, CSP, rate limit e validacao); 3 integracoes puladas sem banco. Frontend com 11 testes (`node --test`).
 11. **Security** — Correcoes da auditoria 26/11 aplicadas: rate limit, JWT curto com revogacao, token em memoria, nonce de consentimento, headers/CSP em Report-Only e validacao de entrada. Pendente: upload security, scanner no CI e rotacao de segredos pelo mantenedor.
 12. **Observability** — Logging estruturado + health check prontos. Pendente: metricas, tracing e alertas.
 13. **Infrastructure** — Frontend no GitHub Pages e API na Vercel, com Supabase saudavel (`/health` 200).

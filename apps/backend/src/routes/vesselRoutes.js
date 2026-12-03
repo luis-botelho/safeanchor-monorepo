@@ -12,6 +12,7 @@ import {
 import {
   getChecklistExecutionsByVesselIdController,
 } from "../controllers/checklistExecutionController.js";
+import { listVesselActivity } from "../controllers/activityController.js";
 import { authorizeRoles } from "../middleware/authorizeRoles.js";
 
 const router = express.Router();
@@ -23,5 +24,6 @@ router.put("/:id", authorizeRoles("USER", "MANAGER", "ADMIN"), updateVesselContr
 router.delete("/:id", authorizeRoles("USER", "MANAGER", "ADMIN"), deleteVesselController)
 router.get("/:id/maintenances", getMaintenancesByVesselIdController);
 router.get("/:id/inspections", getChecklistExecutionsByVesselIdController);
+router.get("/:id/activity", listVesselActivity);
 
 export default router;

@@ -18,6 +18,7 @@ import { createResearchRouter } from "./routes/researchRoutes.js";
 import { createCspRouter } from "./routes/cspRoutes.js";
 import documentRoutes from "./routes/documentRoutes.js";
 import inspectionRoutes from "./routes/inspectionRoutes.js";
+import activityRoutes from "./routes/activityRoutes.js";
 import directorRoutes from "./routes/directorRoutes.js";
 import { requireAuth } from "./middleware/authMiddleware.js";
 
@@ -132,6 +133,7 @@ export const createApp = ({ prisma: db = prisma, beforeAuth } = {}) => {
   app.use("/checklist-executions", checklistExecutionRoutes);
   app.use("/documents", documentRoutes);
   app.use("/inspections", inspectionRoutes);
+  app.use("/activity", activityRoutes);
   app.use("/director", directorRoutes);
 
   app.use((request, response) => {

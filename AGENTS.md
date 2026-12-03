@@ -43,7 +43,8 @@ Este projeto agora e uma base simples para estudo.
 - API real: auth, vessels, maintenances, documents, inspections, preventiva,
   checklists, research com consentimento explicito e os endpoints `/director/*`.
   Marinas, prestadores, jobs, eventos, viagens, locacoes, marketplace,
-  comunidade, academy e IA sao mock; feed e "prontidao" tambem.
+  comunidade, academy e IA sao mock; a linha do tempo usa `/activity` e a
+  "prontidao" segue calculada no cliente.
 - A pesquisa comeca por "Aceitar captura" ou "Recusar captura"
   (`safeanchor.researchConsent`, versao `2026-11-26`). Com aceite, respostas,
   perfil e contato opcional sao gravados em `ResearchResponse` e enviados por
@@ -70,7 +71,7 @@ Este projeto agora e uma base simples para estudo.
   Frontend tem headers no `vercel.json` e `public/_headers`, com CSP em
   `Report-Only` e `report-uri` para o backend. Detalhes em
   `docs/security-hardening.md`.
-- `npm test` no backend passa (37 testes, 3 integrações puladas),
+- `npm test` no backend passa (45 testes no total, 42 passando, 3 integracoes puladas),
   incluindo `test/research-consent.test.js`, logout, headers, CSP e validacao. As migrations
   `20261127000000_add_director_role` e
   `20261127000100_add_research_consent_and_director` foram aplicadas em

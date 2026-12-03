@@ -14,7 +14,7 @@ flowchart TD
     AUTH --> NAV["Navegação por persona (metadado)<br/>autorização por role · isolamento por Party"]
 
     NAV --> D["Dashboard"]
-    D --> FEED["Feed de atividades (mock)"]
+    D --> FEED["Atividade recente — GET /activity"]
     D --> F["Minha Frota — GET /vessels"]
     F --> FD["Detalhe da embarcação — GET /vessels/:id"]
 

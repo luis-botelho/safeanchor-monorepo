@@ -8,6 +8,7 @@ import ReadinessGauge from "../components/ReadinessGauge";
 import StatusBadge from "../components/StatusBadge";
 import Icon from "../components/Icon";
 import StatCard from "../components/StatCard";
+import ActivityList from "../components/ActivityList";
 import ErrorState from "../components/ErrorState";
 import { DashboardSkeleton } from "../components/PageSkeletons";
 
@@ -233,20 +234,14 @@ export default function DashboardPage() {
               <h2>Atividade recente</h2>
             </div>
 
-            {data.recentActivity.map((item) => (
-              <div className="activity" key={item.id}>
-                <span
-                  className={`activity__icon activity__icon--${item.meta.tone}`}
-                >
-                  <Icon name={item.meta.icon} size={16} />
-                </span>
-                <div>
-                  <p className="activity__title">{item.title}</p>
-                  <p className="activity__subtitle">{item.subtitle}</p>
-                </div>
-                <span className="activity__time">{item.time}</span>
-              </div>
-            ))}
+            <ActivityList
+              items={data.recentActivity}
+              emptyLabel={
+                data.activityError
+                  ? "Não foi possível carregar a atividade agora."
+                  : "Nenhuma atividade registrada ainda. Registre uma manutenção, inspeção ou documento."
+              }
+            />
           </section>
         </div>
       </div>
