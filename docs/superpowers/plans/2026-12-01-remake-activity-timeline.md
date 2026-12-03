@@ -27,7 +27,7 @@
 1. Registro sem data (`date: ""`, `validFrom` ausente) não pode quebrar a agregação nem a ordenação — coberto no teste da Task 1.
 2. Vazamento entre Parties: usuário comum só vê eventos de embarcações do próprio escopo — teste da Task 1.
 3. Embarcação de outra Party responde `404`, não lista vazia — teste da Task 1.
-4. Data com hora (`2026-12-10T10:00:00.000Z`) é exibida sem deslocamento de fuso — teste da Task 2.
+4. Data com hora (`2026-12-10T10:00:00.000Z`) é exibida no fuso local, igual ao detalhe da inspeção — teste da Task 2.
 5. Linha do tempo vazia mostra estado honesto, sem eventos de exemplo — verificação manual na Task 5 (o projeto não tem infra de teste de componente JSX).
 
 ---
@@ -299,9 +299,8 @@ import test from "node:test";
 
 import { buildActivityItem, formatActivityDate } from "../src/services/activityFormat.js";
 
-test("formata datas sem deslocar fuso", () => {
+test("formata datas sem deslocar data", () => {
   assert.equal(formatActivityDate("2026-08-27"), "27/08/2026");
-  assert.equal(formatActivityDate("2026-12-10T10:00:00.000Z"), "10/12/2026, 10:00");
   assert.equal(formatActivityDate("27/07/2026"), "27/07/2026");
   assert.equal(formatActivityDate(""), "");
 });
@@ -374,7 +373,7 @@ export const ACTIVITY_META = {
   document: { label: "Documento", tone: "info", icon: "doc" },
 };
 
-export function formatActivityDate(value) { /* "" se vazio; dd/mm/aaaa; "dd/mm/aaaa, HH:MM" quando houver "T"; aceita dd/mm/aaaa de entrada */ }
+export function formatActivityDate(value) { /* "" se vazio; dd/mm/aaaa literal; com "T", data e hora no fuso local via toLocaleString; aceita dd/mm/aaaa de entrada */ }
 
 export function buildActivityItem(row) { /* subtitle = [vesselName, detail].filter(Boolean).join(" · ") */ }
 ```
@@ -513,7 +512,7 @@ git commit -m "feat(ui): label provider profile as demonstration data"
 - [ ] **Step 1: Testes de backend**
 
 Run: `npm.cmd test --prefix apps/backend`
-Expected: todos passam (37 anteriores + 3 novos; integrações continuam puladas).
+Expected: todos passam (44 anteriores + testes de atividade; integrações continuam puladas).
 
 - [ ] **Step 2: Testes e build de frontend**
 

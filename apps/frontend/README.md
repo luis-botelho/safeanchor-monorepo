@@ -258,11 +258,11 @@ Cada conta enxerga dados proprios: `demo@safeanchor.app` e
 2 documents, 1 inspection concluida, 1 preventive e 1 execution. O template
 global e "Checklist de segurança — demo".
 
-API real: auth, vessels, maintenances, documents, inspections,
+API real: auth, vessels, maintenances, documents, inspections, activity,
 preventive-maintenances, checklist templates/executions e research. Mock/localStorage:
 marinas, prestadores, jobs, eventos, viagens, locacoes, marketplace,
-comunidade, academy e IA, além do feed de atividades e do indicador de
-"prontidao" do dashboard (a API nao expoe `readiness`). O roteiro autorizado
+comunidade, academy e IA, além do indicador de "prontidao" do dashboard
+(a API nao expoe `readiness`; a linha do tempo usa `/activity`). O roteiro autorizado
 esta em [`../../docs/demo-apresentacao.md`](../../docs/demo-apresentacao.md).
 
 ---

@@ -325,8 +325,8 @@ causa do `404.html`; as públicas têm HTML prerenderizado e as privadas são
 
 - **Mock (não persistem):** marinas, prestadores, solicitações de serviço, jobs,
   community, eventos, marketplace, viagens, aluguel de barcos, academy, IA,
-  reservas, equipe, ocupação e feed de atividades do dashboard. `/profile`
-  mistura dados reais e mock.
+  reservas, equipe e ocupação. A linha do tempo do dashboard usa registros reais
+  (`/activity`). `/profile` mistura dados reais e mock.
 - **Órfãs (código existe, rota não):** 16 views não são importadas pelo
   `AppRouter`, incluindo `MaintenanceDashboardPage`, `MaintenanceHistoryPage`,
   `PreventiveMaintenancesPage`, `CreatePreventiveMaintenancePage`,
@@ -367,7 +367,7 @@ causa do `404.html`; as públicas têm HTML prerenderizado e as privadas são
 > handoff.
 
 > **Nota para a apresentação:** o dashboard e as listagens core mostram dados
-> reais; as áreas de catálogo e o feed de atividade são mock. A tela inicial
+> reais; a linha do tempo de atividades também. As áreas de catálogo são mock. A tela inicial
 > sugere que não é preciso criar conta, mas o login com a conta demo é necessário.
 
 ---

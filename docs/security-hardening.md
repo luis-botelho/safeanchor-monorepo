@@ -46,7 +46,7 @@ migration nem por campo enviado no cadastro.
 
 ## Validação local
 
-- Backend: `npm test` — 37 testes passaram, 3 integrações puladas, 0 falhas.
+- Backend: `npm test` — 45 testes no total (42 passaram, 3 integrações puladas), 0 falhas.
 - Frontend: `npm run build` concluído (inclui prerender estático).
 - Bundle local sem `diretoria@safeanchor.app`, `safeanchor:session` ou
   `localStorage.getItem("token")`.

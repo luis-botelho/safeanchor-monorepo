@@ -154,8 +154,9 @@ dashboard e CORS com a origem do GitHub Pages foram validados em produção.
 O Preview usa um Postgres temporário (Neon) que expira em
 `2026-11-29T14:19:24Z`: apresente sempre a produção. Restam como limites
 conhecidos os catálogos mock/localStorage (marinas, prestadores, jobs, eventos,
-viagens, locações, marketplace, comunidade, academy e IA), o feed de atividades
-e a “prontidão” calculada no cliente (a API não expõe `readiness`), o CORS
+viagens, locações, marketplace, comunidade, academy e IA), a “prontidão”
+calculada no cliente (a API não expõe `readiness`; a linha do tempo já usa
+`/activity`), o CORS
 restrito a `https://luis-botelho.github.io`, deep links com `404` HTML da SPA e
 o JWT de 15 min em memória sem refresh. Mudanças futuras em `develop` são promovidas a `main`
 por pull request; o roteiro em [`../demo-apresentacao.md`](../demo-apresentacao.md)

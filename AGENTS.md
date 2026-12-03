@@ -70,7 +70,7 @@ Este projeto agora e uma base simples para estudo.
   Frontend tem headers no `vercel.json` e `public/_headers`, com CSP em
   `Report-Only` e `report-uri` para o backend. Detalhes em
   `docs/security-hardening.md`.
-- `npm test` no backend passa (37 testes, 3 integrações puladas),
+- `npm test` no backend passa (45 testes no total, 42 passando, 3 integracoes puladas),
   incluindo `test/research-consent.test.js`, logout, headers, CSP e validacao. As migrations
   `20261127000000_add_director_role` e
   `20261127000100_add_research_consent_and_director` foram aplicadas em

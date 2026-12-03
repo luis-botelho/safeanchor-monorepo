@@ -128,8 +128,9 @@ envio por Resend; com recusa o resumo fica no navegador. Ver
 inspections, preventive-maintenances, checklist templates/executions, research
 com consentimento e as rotas `/director/*`.
 Marinas, prestadores, jobs, eventos, viagens, locacoes, marketplace, comunidade,
-academy e IA sao catalogos mock/localStorage; o feed de atividades e a
-"prontidao" do dashboard tambem sao mock (a API nao expoe `readiness`). O CORS
+academy e IA sao catalogos mock/localStorage; o feed de atividades deriva de
+manutencoes, inspecoes e documentos (`/activity`), mas a "prontidao" do dashboard
+ainda e calculada no cliente (a API nao expoe `readiness`). O CORS
 de producao aceita somente `https://luis-botelho.github.io`; deep links no Pages
 respondem `404` com o HTML da SPA (comportamento esperado); o JWT dura 15 min,
 fica apenas na memoria da aba e nao ha refresh — ao recarregar, entre novamente. Apresente sempre a producao — o Preview usa um Neon temporario que
@@ -319,6 +320,8 @@ PostgreSQL (Supabase)
 | `PUT` / `DELETE` | `/vessels/:id` | Atualiza / remove embarcacao |
 | `GET` | `/vessels/:id/maintenances` | Manutencoes da embarcacao |
 | `GET` | `/vessels/:id/inspections` | Checklists executados na embarcacao |
+| `GET` | `/vessels/:id/activity` | Linha do tempo da embarcacao (manutencoes, inspecoes, documentos) |
+| `GET` | `/activity` | Linha do tempo do escopo (`limit` 1-50, default 20) |
 | `GET` / `POST` | `/maintenances` | Lista / cria manutencoes |
 | `GET` | `/maintenances/dashboard` | Dashboard de manutencao |
 | `GET` / `POST` | `/preventive-maintenances` | Agenda preventiva |
@@ -473,7 +476,7 @@ safeanchor-monorepo/
 - [x] Logging estruturado com pino + redacao de campos sensiveis
 - [x] Prisma + PostgreSQL + migrations versionadas (baseline `0_init` registrada)
 - [x] Seed de desenvolvimento protegido por `ALLOW_DATABASE_SEED`
-- [x] Testes com `node --test`: 37 passando e 3 integracoes puladas sem banco, incluindo controllers/rotas de documentos/inspecoes, `research-consent.test.js`, logout, headers, CSP, rate limit e validacao de entrada
+- [x] Testes com `node --test`: 45 no backend (42 passando; 3 integracoes puladas sem banco) e 11 no frontend, incluindo controllers/rotas de documentos/inspecoes, atividade, `research-consent.test.js`, logout, headers, CSP, rate limit e validacao de entrada
 
 **Frontend (React 19 + Vite, MVVM):**
 

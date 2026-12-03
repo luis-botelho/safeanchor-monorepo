@@ -206,8 +206,7 @@ que semearam os dados são idempotentes por verificação de existência.
 ## Pendências conhecidas
 
 - Ainda em mock: catálogos (marinas, prestadores, jobs, community, eventos,
-  trips, academy, IA), feed de atividades do dashboard e upload de arquivos em
-  documentos.
+  trips, academy, IA) e upload de arquivos em documentos.
 - Falta refresh token (JWT expira em 1 hora), documentação OpenAPI e upload real
   (Supabase Storage).
 - Restam 3 vulnerabilidades high transitivas do Prisma 7 (`effect`); removê-las
