@@ -69,10 +69,17 @@ function createFakeDb(role = "ADMIN") {
     },
     membership: { findMany: async () => [] },
     vessel: {
-      findFirst: async ({ where }) =>
-        vessels[where.id] && vessels[where.id].ownerPartyId === "party-1"
-          ? vessels[where.id]
-          : null,
+      findFirst: async ({ where }) => {
+        const vessel = vessels[where.id];
+
+        if (!vessel) return null;
+
+        const allowed = where?.ownerPartyId?.in;
+
+        if (allowed && !allowed.includes(vessel.ownerPartyId)) return null;
+
+        return vessel;
+      },
     },
     maintenance: collection(maintenanceRecords),
     inspection: collection(inspectionRecords),
@@ -140,6 +147,23 @@ test("activity API por embarcação filtra e responde 404 fora do escopo", async
   const missing = await fetch(`${baseUrl}/vessels/ves-404/activity`, { headers });
 
   assert.equal(missing.status, 404);
+});
+
+test("activity API por embarcação nega embarcação de outra Party", async (t) => {
+  const { server, baseUrl } = await startServer(
+    createApp({ prisma: createFakeDb("USER") }),
+  );
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const headers = { Authorization: `Bearer ${signToken("USER")}` };
+
+  const otherParty = await fetch(`${baseUrl}/vessels/ves-2/activity`, { headers });
+
+  assert.equal(otherParty.status, 404);
+
+  const ownVessel = await fetch(`${baseUrl}/vessels/ves-1/activity`, { headers });
+
+  assert.equal(ownVessel.status, 200);
 });
 
 test("activity API isola por Party e limita o resultado", async (t) => {
