@@ -284,10 +284,10 @@ causa do `404.html`; as públicas têm HTML prerenderizado e as privadas são
    envia `POST /auth/register` (nome, e-mail, senha mínima de 12 caracteres e
    persona) e faz login automático. Em `401`, a sessão é limpa.
 4. **Dashboard** (`/dashboard`) — `PersonaDashboardPage` escolhe o painel conforme
-   `persona`. `DashboardPage` faz **4 chamadas em paralelo**
-   (`GET /vessels`, `/maintenances`, `/documents`, `/inspections`) e calcula
-   prontidão no cliente. O feed "Atividade recente" vem de mock e a própria tela
-   avisa "Sugestões geradas localmente".
+   `persona`. `DashboardPage` faz **5 chamadas em paralelo**
+   (`GET /vessels`, `/maintenances`, `/documents`, `/inspections`, `/activity`) e
+   calcula prontidão no cliente. O feed "Atividade recente" usa registros reais;
+   o card de IA é que avisa "Sugestões geradas localmente".
 5. **Frota** (`/fleet`) — `GET /vessels` lista embarcações do escopo do usuário;
    capas vêm de `picsum.photos`. `/fleet/new` cria via `POST /vessels` (nome,
    tipo e status obrigatórios; categoria, comprimento, ano, motor, registro,
