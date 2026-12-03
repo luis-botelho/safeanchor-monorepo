@@ -51,18 +51,30 @@ export default function DirectorUsersPage() {
         subtitle="Autorização real usa o papel (role). A persona apenas escolhe a navegação exibida."
       />
 
-      {model.error && <p className="alert alert--error">{model.error}</p>}
-      {model.notice && <p className="alert alert--success">{model.notice}</p>}
+      {model.error && (
+        <p className="alert alert--error" role="alert">
+          {model.error}
+        </p>
+      )}
+      {model.notice && (
+        <p className="alert alert--success" role="status">
+          {model.notice}
+        </p>
+      )}
 
       <section className="card director-panel">
         <div className="table-wrap">
           <table className="table">
+            <caption className="sr-only">
+              Usuários, papéis e personas. Altere o papel de autorização e a
+              persona de navegação, depois salve.
+            </caption>
             <thead>
               <tr>
-                <th>Usuário</th>
-                <th>Papel</th>
-                <th>Persona</th>
-                <th></th>
+                <th scope="col">Usuário</th>
+                <th scope="col">Papel</th>
+                <th scope="col">Persona</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
             <tbody>

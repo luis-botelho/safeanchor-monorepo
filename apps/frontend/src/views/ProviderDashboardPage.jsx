@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
@@ -10,6 +10,7 @@ import Avatar from "../components/Avatar";
 import Rating from "../components/Rating";
 import StatCard from "../components/StatCard";
 import Icon from "../components/Icon";
+import ErrorState from "../components/ErrorState";
 import { DashboardSkeleton } from "../components/PageSkeletons";
 
 const requestStatusMeta = {
@@ -25,11 +26,36 @@ export default function ProviderDashboardPage() {
 
   const [provider, setProvider] = useState(null);
   const [requests, setRequests] = useState([]);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    setError("");
+    setProvider(null);
+    try {
+      const [nextProvider, nextRequests] = await Promise.all([
+        getProviderById(providerId),
+        getRequestsByProvider(providerId),
+      ]);
+      setProvider(nextProvider);
+      setRequests(nextRequests);
+    } catch (err) {
+      setError(err.message || "Não foi possível carregar a visão do prestador.");
+    }
+  }, [providerId]);
 
   useEffect(() => {
-    getProviderById(providerId).then(setProvider);
-    getRequestsByProvider(providerId).then(setRequests);
-  }, [providerId]);
+    load();
+  }, [load]);
+
+  if (error) {
+    return (
+      <ErrorState
+        title="Visão do prestador indisponível"
+        message={error}
+        onRetry={load}
+      />
+    );
+  }
 
   if (!provider) {
     return <DashboardSkeleton label="Carregando visão do prestador..." />;
@@ -57,6 +83,11 @@ export default function ProviderDashboardPage() {
         }
       />
 
+      <div className="alert alert--spaced" role="status">
+        Dados de demonstração: solicitações, avaliações e oportunidades são
+        simulados localmente, sem chamadas à API.
+      </div>
+
       <div className="grid grid--4" style={{ marginBottom: 20 }}>
         <StatCard
           label="Solicitações pendentes"
@@ -66,7 +97,13 @@ export default function ProviderDashboardPage() {
           hint="aguardando orçamento"
         />
         <StatCard label="Em andamento" value={active.length} icon="wrench" tone="warning" />
-        <StatCard label="Oportunidades em aberto" value="3" icon="users" tone="accent" hint="2 com match ideal" />
+        <StatCard
+          label="Oportunidades em aberto"
+          value="3"
+          icon="users"
+          tone="accent"
+          hint="dados de demonstração"
+        />
         <StatCard
           label="Avaliação média"
           value={provider.rating.toFixed(1)}

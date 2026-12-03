@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { getDocuments, getDocumentsSummary } from "../services/documentService";
@@ -16,8 +16,11 @@ export default function DocumentsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  const load = useCallback(() => {
     let active = true;
+
+    setIsLoading(true);
+    setError("");
 
     Promise.all([getDocuments(), getFleetVessels()])
       .then(([loadedDocuments, loadedVessels]) => {
@@ -38,12 +41,14 @@ export default function DocumentsPage() {
     };
   }, []);
 
+  useEffect(() => load(), [load]);
+
   if (isLoading) {
     return <ListSkeleton label="Carregando documentos" rows={5} />;
   }
 
   if (error) {
-    return <ErrorState title="Não foi possível carregar os documentos" message={error} />;
+    return <ErrorState title="Não foi possível carregar os documentos" message={error} onRetry={load} />;
   }
 
   const summary = getDocumentsSummary(documents);

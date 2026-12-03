@@ -129,7 +129,11 @@ export default function RegisterPage() {
                 </select>
               </div>
 
-              {error && <p className="field__error">{error}</p>}
+              {error && (
+                <p className="field__error" role="alert">
+                  {error}
+                </p>
+              )}
 
               <SubmitButton
                 busy={isLoading}

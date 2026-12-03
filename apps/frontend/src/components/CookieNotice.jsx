@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import Icon from "./Icon";
 import {
@@ -19,6 +19,7 @@ function noticeAnswered() {
 }
 
 export default function CookieNotice() {
+  const { pathname } = useLocation();
   const [visible, setVisible] = useState(() => !noticeAnswered() || !readResearchConsent());
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function CookieNotice() {
     return () => window.removeEventListener(CONSENT_CHANGED_EVENT, refresh);
   }, []);
 
-  if (!visible) {
+  if (!visible || pathname.replace(/\/+$/, "").endsWith("/pesquisa")) {
     return null;
   }
 

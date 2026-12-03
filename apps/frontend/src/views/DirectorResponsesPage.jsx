@@ -86,8 +86,16 @@ export default function DirectorResponsesPage() {
         }
       />
 
-      {model.error && <p className="alert alert--error">{model.error}</p>}
-      {model.notice && <p className="alert alert--success">{model.notice}</p>}
+      {model.error && (
+        <p className="alert alert--error" role="alert">
+          {model.error}
+        </p>
+      )}
+      {model.notice && (
+        <p className="alert alert--success" role="status">
+          {model.notice}
+        </p>
+      )}
 
       <section className="card card--padding director-panel">
         <div className="grid grid--3">

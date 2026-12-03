@@ -1,5 +1,8 @@
-import LoadingFallback from "../components/LoadingFallback";
+import { useState } from "react";
 import { useParams } from "react-router-dom";
+
+import LoadingFallback from "../components/LoadingFallback";
+import ErrorState from "../components/ErrorState";
 
 import {
   useInspectionDetailViewModel,
@@ -20,17 +23,28 @@ export default function InspectionDetailPage() {
     inspection,
     isLoading,
     error,
+    load,
     updateChecklist,
     completeInspection,
     cancelInspection,
   } = useInspectionDetailViewModel(id);
+
+  const [actionError, setActionError] = useState("");
+  const [actionNotice, setActionNotice] = useState("");
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
 
   if (isLoading) {
     return <LoadingFallback label="Carregando inspeção..." />;
   }
 
   if (error || !inspection) {
-    return <p>{error || "Inspeção não encontrada."}</p>;
+    return (
+      <ErrorState
+        title="Inspeção indisponível"
+        message={error || "Inspeção não encontrada."}
+        onRetry={load}
+      />
+    );
   }
 
   const completedItems = inspection.checklist.filter(
@@ -41,7 +55,7 @@ export default function InspectionDetailPage() {
   const hasFailure = inspection.checklist.some(
     (item) => item.status === "failed",
   );
-  const canComplete = allReviewed && !hasFailure;
+  const canComplete = allReviewed;
   const isActive =
     inspection.status === "scheduled" || inspection.status === "in_progress";
 
@@ -56,16 +70,27 @@ export default function InspectionDetailPage() {
   }
 
   async function handleComplete() {
+    setActionError("");
+    setActionNotice("");
     const result = await completeInspection();
     if (!result) {
-      alert("Preencha todos os itens do checklist antes de concluir.");
+      setActionError("Preencha todos os itens do checklist antes de concluir.");
+      return;
     }
+    setActionNotice(
+      result.certificate
+        ? "Inspeção concluída com certificado."
+        : "Inspeção concluída sem certificado: há item reprovado.",
+    );
   }
 
   async function handleCancel() {
-    if (window.confirm("Deseja cancelar esta inspeção?")) {
-      await cancelInspection();
+    setActionError("");
+    const result = await cancelInspection();
+    if (!result) {
+      setActionError("Não foi possível cancelar a inspeção.");
     }
+    setConfirmingCancel(false);
   }
 
   return (
@@ -162,7 +187,19 @@ export default function InspectionDetailPage() {
         ))}
       </div>
 
-      {isActive && (
+      {actionError && (
+        <div className="alert alert--error alert--spaced" role="alert">
+          {actionError}
+        </div>
+      )}
+
+      {actionNotice && (
+        <div className="alert alert--success alert--spaced" role="status">
+          {actionNotice}
+        </div>
+      )}
+
+      {isActive && !confirmingCancel && (
         <div style={{ marginTop: 18, display: "flex", gap: 10 }}>
           <button
             className="btn btn--primary"
@@ -170,11 +207,31 @@ export default function InspectionDetailPage() {
             onClick={handleComplete}
           >
             <Icon name="check" size={16} />
-            Concluir inspeção
+            {hasFailure ? "Concluir sem certificado" : "Concluir inspeção"}
           </button>
-          <button className="btn btn--ghost" onClick={handleCancel}>
+          <button
+            className="btn btn--ghost"
+            onClick={() => setConfirmingCancel(true)}
+          >
             Cancelar
           </button>
+        </div>
+      )}
+
+      {isActive && confirmingCancel && (
+        <div className="alert alert--warning alert--spaced" role="alert">
+          <p>Deseja cancelar esta inspeção?</p>
+          <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
+            <button className="btn btn--sm btn--primary" onClick={handleCancel}>
+              Sim, cancelar
+            </button>
+            <button
+              className="btn btn--sm btn--ghost"
+              onClick={() => setConfirmingCancel(false)}
+            >
+              Voltar
+            </button>
+          </div>
         </div>
       )}
 
@@ -224,7 +281,8 @@ export default function InspectionDetailPage() {
 
       {hasFailure && inspection.status === "in_progress" && (
         <div className="alert alert--warning alert--spaced" role="status">
-          Esta inspeção contém itens reprovados. Corrija os problemas antes de concluir.
+          Esta inspeção contém itens reprovados. Você pode concluir mesmo assim,
+          mas o certificado não será emitido.
         </div>
       )}
 

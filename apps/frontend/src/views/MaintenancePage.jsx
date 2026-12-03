@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -18,8 +18,11 @@ export default function MaintenancePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  const load = useCallback(() => {
     let active = true;
+
+    setIsLoading(true);
+    setError("");
 
     Promise.all([getUpcomingMaintenance(), getMaintenanceHistory()])
       .then(([open, done]) => {
@@ -42,12 +45,14 @@ export default function MaintenancePage() {
     };
   }, []);
 
+  useEffect(() => load(), [load]);
+
   if (isLoading) {
     return <ListSkeleton label="Carregando manutenções" rows={5} />;
   }
 
   if (error) {
-    return <ErrorState title="Não foi possível carregar as manutenções" message={error} />;
+    return <ErrorState title="Não foi possível carregar as manutenções" message={error} onRetry={load} />;
   }
 
   return (

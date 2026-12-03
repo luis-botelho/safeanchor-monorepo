@@ -21,7 +21,11 @@ export default function MaintenanceForm({
     >
       <h1 className="vessel-hero__title">{title}</h1>
 
+      <label className="field__label" htmlFor="mnt-vessel">
+        Embarcação
+      </label>
       <select
+        id="mnt-vessel"
         className="select"
         value={viewModel.vesselId}
         onChange={(event) => viewModel.setVesselId(event.target.value)}
@@ -34,7 +38,11 @@ export default function MaintenanceForm({
         ))}
       </select>
 
+      <label className="field__label" htmlFor="mnt-title">
+        Título
+      </label>
       <input
+        id="mnt-title"
         className="input"
         type="text"
         placeholder="Título"
@@ -42,7 +50,11 @@ export default function MaintenanceForm({
         onChange={(event) => viewModel.setTitle(event.target.value)}
       />
 
+      <label className="field__label" htmlFor="mnt-description">
+        Descrição
+      </label>
       <input
+        id="mnt-description"
         className="input"
         type="text"
         placeholder="Descrição"
@@ -50,7 +62,11 @@ export default function MaintenanceForm({
         onChange={(event) => viewModel.setDescription(event.target.value)}
       />
 
+      <label className="field__label" htmlFor="mnt-type">
+        Tipo
+      </label>
       <input
+        id="mnt-type"
         className="input"
         type="text"
         placeholder="Tipo (ex.: Preventiva)"
@@ -58,14 +74,22 @@ export default function MaintenanceForm({
         onChange={(event) => viewModel.setType(event.target.value)}
       />
 
+      <label className="field__label" htmlFor="mnt-date">
+        Data
+      </label>
       <input
+        id="mnt-date"
         className="input"
         type="date"
         value={viewModel.date}
         onChange={(event) => viewModel.setDate(event.target.value)}
       />
 
+      <label className="field__label" htmlFor="mnt-status">
+        Status
+      </label>
       <input
+        id="mnt-status"
         className="input"
         type="text"
         placeholder="Status (ex.: Pendente)"
@@ -79,7 +103,11 @@ export default function MaintenanceForm({
         busyLabel="Salvando..."
       />
 
-      {viewModel.error && <p className="field__error">{viewModel.error}</p>}
+      {viewModel.error && (
+        <p className="field__error" role="alert">
+          {viewModel.error}
+        </p>
+      )}
       {viewModel.successMessage && (
         <p className="badge badge--success">{viewModel.successMessage}</p>
       )}

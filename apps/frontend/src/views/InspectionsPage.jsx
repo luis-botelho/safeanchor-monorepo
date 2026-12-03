@@ -8,14 +8,14 @@ import ErrorState from "../components/ErrorState";
 import { ListSkeleton } from "../components/PageSkeletons";
 
 export default function InspectionsPage() {
-  const { inspections, isLoading, error } = useInspectionsViewModel();
+  const { inspections, isLoading, error, load } = useInspectionsViewModel();
 
   if (isLoading) {
     return <ListSkeleton label="Carregando inspeções" rows={4} />;
   }
 
   if (error) {
-    return <ErrorState title="Não foi possível carregar as inspeções" message={error} />;
+    return <ErrorState title="Não foi possível carregar as inspeções" message={error} onRetry={load} />;
   }
 
   const scheduled = inspections.filter((i) => i.status === "scheduled");
