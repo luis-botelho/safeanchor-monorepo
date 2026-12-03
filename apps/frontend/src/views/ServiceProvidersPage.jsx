@@ -75,6 +75,10 @@ export default function ServiceProvidersPage() {
         </div>
       </div>
 
+      <div className="alert" role="status" style={{ marginBottom: 16 }}>
+        Demonstração: prestadores, avaliações e disponibilidade são ilustrativos e não representam serviço verificado.
+      </div>
+
       {providers.length === 0 ? (
         <section className="card">
           <div className="card--padding">

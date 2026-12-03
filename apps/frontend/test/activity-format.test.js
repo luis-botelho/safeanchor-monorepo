@@ -3,9 +3,21 @@ import test from "node:test";
 
 import { buildActivityItem, formatActivityDate } from "../src/services/activityFormat.js";
 
-test("formata datas sem deslocar fuso", () => {
+test("formata datas sem deslocar data", () => {
   assert.equal(formatActivityDate("2026-08-27"), "27/08/2026");
-  assert.equal(formatActivityDate("2026-12-10T10:00:00.000Z"), "10/12/2026, 10:00");
+
+  const iso = "2026-12-10T10:00:00.000Z";
+  const formatted = formatActivityDate(iso);
+  const [datePart, timePart] = formatted.split(", ");
+  const [day, month, year] = datePart.split("/").map(Number);
+  const [hour, minute] = timePart.split(":").map(Number);
+  const expected = new Date(iso);
+  assert.equal(day, expected.getDate());
+  assert.equal(month, expected.getMonth() + 1);
+  assert.equal(year, expected.getFullYear());
+  assert.equal(hour, expected.getHours());
+  assert.equal(minute, expected.getMinutes());
+
   assert.equal(formatActivityDate("27/07/2026"), "27/07/2026");
   assert.equal(formatActivityDate(""), "");
   assert.equal(formatActivityDate("2026-01-02T"), "02/01/2026");

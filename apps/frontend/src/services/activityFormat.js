@@ -20,9 +20,22 @@ export function formatActivityDate(value) {
 
   if (!date) return "";
 
-  const time = value.slice(11, 16);
+  if (value.includes("T")) {
+    const parsed = new Date(value);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
 
-  return /^\d{2}:\d{2}$/.test(time) ? `${date}, ${time}` : date;
+    return date;
+  }
+
+  return date;
 }
 
 function activityDetail(row) {

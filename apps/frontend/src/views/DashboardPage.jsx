@@ -239,7 +239,7 @@ export default function DashboardPage() {
               emptyLabel={
                 data.activityError
                   ? "Não foi possível carregar a atividade agora."
-                  : "Nenhuma atividade registrada ainda. Registre uma manutenção ou inspeção."
+                  : "Nenhuma atividade registrada ainda. Registre uma manutenção, inspeção ou documento."
               }
             />
           </section>

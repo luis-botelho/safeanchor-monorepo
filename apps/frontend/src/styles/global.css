@@ -1539,6 +1539,8 @@ textarea {
   display: flex;
   gap: 12px;
   padding: 12px 4px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .activity + .activity {
