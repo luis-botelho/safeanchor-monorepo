@@ -62,6 +62,16 @@ export const buildVesselLinkedScopeFilter = (scope) => {
   };
 };
 
+export const canManageMaintenance = (scope, vessel) => {
+  if (!vessel?.ownerPartyId) {
+    return false;
+  }
+
+  return scope.isAdmin
+    ? vessel.ownerPartyId === scope.partyId
+    : scope.partyIds.includes(vessel.ownerPartyId);
+};
+
 export const resolveOwnerPartyId = (scope, requestedPartyId) => {
   if (!requestedPartyId) {
     return scope.partyId;

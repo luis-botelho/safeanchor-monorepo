@@ -37,16 +37,16 @@ export const getAllVessels = async (scope) => {
   });
 };
 
-export const getVesselById = async (scope, id) => {
+export const getVesselById = async (scope, id, db = prisma) => {
   if (scope.isAdmin) {
-    return prisma.vessel.findUnique({
+    return db.vessel.findUnique({
       where: {
         id,
       },
     });
   }
 
-  return prisma.vessel.findFirst({
+  return db.vessel.findFirst({
     where: {
       id,
       ownerPartyId: {
