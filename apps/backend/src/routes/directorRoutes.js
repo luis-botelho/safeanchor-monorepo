@@ -5,8 +5,10 @@ import {
   actions,
   insights,
   patchResponse,
+  patchReview,
   patchUser,
   responses,
+  reviews,
   users,
 } from "../controllers/directorController.js";
 
@@ -19,7 +21,9 @@ router.get("/responses", responses);
 router.get("/insights", insights);
 router.get("/users", users);
 router.get("/actions", actions);
+router.get("/reviews", reviews);
 router.patch("/users/:id", patchUser);
 router.patch("/responses/:id", patchResponse);
+router.patch("/reviews/:id", patchReview);
 
 export default router;

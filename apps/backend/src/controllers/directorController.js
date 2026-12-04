@@ -2,8 +2,10 @@ import {
   getInsights,
   listActions,
   listResponses,
+  listReviews,
   listUsers,
   updateResponse,
+  updateReview,
   updateUser,
 } from "../services/directorService.js";
 
@@ -53,6 +55,25 @@ export async function patchResponse(request, response) {
 
   if (!updated) {
     return response.status(404).json({ message: "Resposta não encontrada." });
+  }
+
+  return response.json(updated);
+}
+
+export async function reviews(request, response) {
+  const data = await listReviews(request.query, dbFor(request));
+  return response.json(data);
+}
+
+export async function patchReview(request, response) {
+  const updated = await updateReview(
+    { ...request.body, id: request.params.id },
+    actorId(request),
+    dbFor(request),
+  );
+
+  if (!updated) {
+    return response.status(404).json({ message: "Avaliação não encontrada." });
   }
 
   return response.json(updated);

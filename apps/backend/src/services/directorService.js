@@ -1,8 +1,10 @@
 import prisma from "../lib/prisma.js";
+import { displayAuthor } from "./providerService.js";
 
 const VALID_ROLES = ["USER", "MANAGER", "ADMIN", "DIRECTOR"];
 const VALID_PERSONAS = ["OWNER", "SERVICE_PROVIDER", "MARINA"];
 const VALID_RESPONSE_STATUSES = ["NEW", "REVIEWED", "ACTIONED"];
+const VALID_REVIEW_STATUSES = ["PUBLISHED", "HIDDEN"];
 
 function invalid(message, status = 400) {
   const error = new Error(message);
@@ -196,6 +198,84 @@ export async function updateResponse({ id, status, decision }, actorId, db = pri
         after: { status: updated.status, decision: updated.decision },
       },
       createdAt: new Date().toISOString(),
+    },
+  });
+
+  return updated;
+}
+
+function buildReviewFilter(query = {}) {
+  const where = {};
+  const status = cleanText(query.status, 30);
+
+  if (status && VALID_REVIEW_STATUSES.includes(status)) where.status = status;
+
+  return where;
+}
+
+export async function listReviews(query = {}, db = prisma) {
+  const reviews = await db.review.findMany({
+    where: buildReviewFilter(query),
+    include: {
+      reports: true,
+      authorParty: { select: { user: { select: { name: true } } } },
+      providerParty: { select: { user: { select: { name: true } } } },
+    },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: 100,
+  });
+
+  return reviews.map((review) => ({
+    id: review.id,
+    rating: review.rating,
+    comment: review.comment,
+    status: review.status,
+    createdAt: review.createdAt,
+    authorLabel: displayAuthor(review.authorParty?.user?.name),
+    providerName: review.providerParty?.user?.name || null,
+    reports: (review.reports || []).map((report) => ({
+      id: report.id,
+      reason: report.reason,
+      reporterPartyId: report.reporterPartyId,
+      createdAt: report.createdAt,
+      resolvedAt: report.resolvedAt,
+    })),
+  }));
+}
+
+export async function updateReview({ id, status }, actorId, db = prisma) {
+  const current = await db.review.findUnique({
+    where: { id },
+    select: { id: true, status: true },
+  });
+
+  if (!current) return null;
+
+  if (!VALID_REVIEW_STATUSES.includes(status)) {
+    throw invalid("Status inválido.");
+  }
+
+  const updated = await db.review.update({ where: { id }, data: { status } });
+  const now = new Date().toISOString();
+
+  if (status === "HIDDEN") {
+    await db.report.updateMany({
+      where: { reviewId: id, resolvedAt: null },
+      data: { resolvedAt: now },
+    });
+  }
+
+  await db.directorAction.create({
+    data: {
+      actorId,
+      targetType: "REVIEW",
+      targetId: id,
+      action: "UPDATE_REVIEW",
+      details: {
+        before: { status: current.status },
+        after: { status: updated.status },
+      },
+      createdAt: now,
     },
   });
 

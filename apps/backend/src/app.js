@@ -21,6 +21,7 @@ import documentRoutes from "./routes/documentRoutes.js";
 import inspectionRoutes from "./routes/inspectionRoutes.js";
 import activityRoutes from "./routes/activityRoutes.js";
 import directorRoutes from "./routes/directorRoutes.js";
+import reportRoutes from "./routes/reportRoutes.js";
 import { requireAuth } from "./middleware/authMiddleware.js";
 
 // IDs de correlação são sempre gerados no servidor: o header do cliente
@@ -136,6 +137,7 @@ export const createApp = ({ prisma: db = prisma, beforeAuth } = {}) => {
   app.use("/documents", documentRoutes);
   app.use("/inspections", inspectionRoutes);
   app.use("/activity", activityRoutes);
+  app.use("/reviews", reportRoutes);
   app.use("/director", directorRoutes);
 
   app.use((request, response) => {
