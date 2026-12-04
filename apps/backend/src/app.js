@@ -10,6 +10,7 @@ import { createHealthHandler } from "./controllers/healthController.js";
 import { modulesRouter } from "./routes/modulesRoutes.js";
 import vesselRoutes from "./routes/vesselRoutes.js";
 import maintenanceRoutes from "./routes/maintenanceRoutes.js";
+import providerRoutes from "./routes/providerRoutes.js";
 import preventiveMaintenanceRoutes from "./routes/preventiveMaintenanceRoutes.js";
 import checklistTemplateRoutes from "./routes/checklistTemplateRoutes.js";
 import checklistExecutionRoutes from "./routes/checklistExecutionRoutes.js";
@@ -128,6 +129,7 @@ export const createApp = ({ prisma: db = prisma, beforeAuth } = {}) => {
   app.use("/modules", modulesRouter);
   app.use("/vessels", vesselRoutes);
   app.use("/maintenances", maintenanceRoutes);
+  app.use("/providers", providerRoutes);
   app.use("/preventive-maintenances", preventiveMaintenanceRoutes);
   app.use("/checklist-templates", checklistTemplateRoutes);
   app.use("/checklist-executions", checklistExecutionRoutes);
