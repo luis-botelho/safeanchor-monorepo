@@ -240,7 +240,7 @@ model Review {
 
   authorParty   Party       @relation("ReviewAuthor", fields: [authorPartyId], references: [id])
   providerParty Party       @relation("ReviewProvider", fields: [providerPartyId], references: [id])
-  vessel        Vessel      @relation(fields: [vesselId], references: [id])
+  vessel        Vessel      @relation(fields: [vesselId], references: [id], onDelete: Cascade)
   maintenance   Maintenance @relation(fields: [maintenanceId], references: [id], onDelete: Cascade)
   reports       Report[]
 
