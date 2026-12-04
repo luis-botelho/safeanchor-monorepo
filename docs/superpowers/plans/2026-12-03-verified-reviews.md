@@ -118,10 +118,11 @@ Commit: `feat(api): expose verified provider reputation`.
 ### Task 3: Atribuir prestador na OS e congelar OS avaliada (backend)
 
 **Files:**
-- Modify: `apps/backend/src/services/accessScopeService.js`, `apps/backend/src/services/maintenanceService.js`, `apps/backend/src/controllers/maintenanceController.js`, `apps/backend/src/routes/maintenanceRoutes.js`, `apps/backend/test/maintenance.provider.test.js`
+- Modify: `apps/backend/src/services/accessScopeService.js`, `apps/backend/src/services/vesselService.js`, `apps/backend/src/services/maintenanceService.js`, `apps/backend/src/controllers/maintenanceController.js`, `apps/backend/src/routes/maintenanceRoutes.js`, `apps/backend/test/maintenance.provider.test.js`
 - Reusa: `findServiceProvider` de `apps/backend/src/services/providerService.js`.
 
 **Interfaces:**
+- Ajuste pré-voo em `vesselService.js`: `getVesselById(scope, id, db = prisma)` (hoje só aceita 2 argumentos) para que os testes com fake db não chamem o Prisma real.
 - `canManageMaintenance(scope, vessel)` em `accessScopeService.js`: `scope.isAdmin ? vessel.ownerPartyId === scope.partyId : scope.partyIds.includes(vessel.ownerPartyId)`. Aceita `ownerPartyId` nulo como `false`.
 - `toMaintenanceView(record)` (puro, exportado de `maintenanceService.js`): `{ ...campos atuais, providerPartyId: record.providerPartyId || null, providerName: record.providerParty?.user?.name || null, review: record.review ? { id: record.review.id, status: record.review.status } : null }`, sem expor o objeto de relação inteiro.
 - `createMaintenance(scope, data, db = prisma)` e `getMaintenances/getMaintenanceById/getMaintenancesByVesselId` passam a aceitar `db` e incluir `review`/`providerParty` no `findMany`; `create` grava `providerPartyId` quando informado.
