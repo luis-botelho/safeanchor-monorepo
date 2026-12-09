@@ -4,7 +4,7 @@ import { getProviderReviews, submitReport } from "../services/reviewService";
 
 function resolveProviderName(providers, partyId) {
   const list = Array.isArray(providers) ? providers : [];
-  const match = list.find((provider) => provider.partyId === partyId);
+  const match = list.find((provider) => provider.id === partyId);
   return match?.name || "";
 }
 
