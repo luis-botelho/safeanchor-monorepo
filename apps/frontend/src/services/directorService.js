@@ -38,3 +38,14 @@ export function updateDirectorUser(id, payload) {
     body: JSON.stringify(payload),
   });
 }
+
+export function getDirectorReviews(filters) {
+  return apiFetch(`/director/reviews${queryString(filters)}`);
+}
+
+export function updateDirectorReview(id, status) {
+  return apiFetch(`/director/reviews/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
+  });
+}

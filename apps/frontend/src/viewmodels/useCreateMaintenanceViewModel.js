@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { createMaintenance } from "../services/maintenanceService";
+import { getAccountProviders } from "../services/providerService";
 import { getFleetVessels } from "../services/vesselService";
 
 export function useCreateMaintenanceViewModel() {
   const [vessels, setVessels] = useState([]);
+  const [providers, setProviders] = useState([]);
   const [vesselId, setVesselId] = useState("");
+  const [providerPartyId, setProviderPartyId] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [type, setType] = useState("");
@@ -27,6 +30,15 @@ export function useCreateMaintenanceViewModel() {
       })
       .catch((error) => {
         if (active) setError(error.message || "Não foi possível carregar a frota.");
+      });
+
+    getAccountProviders()
+      .then((list) => {
+        if (!active) return;
+        setProviders(Array.isArray(list) ? list : []);
+      })
+      .catch(() => {
+        if (active) setProviders([]);
       });
 
     return () => {
@@ -78,6 +90,7 @@ export function useCreateMaintenanceViewModel() {
         type,
         date,
         status,
+        ...(providerPartyId ? { providerPartyId } : {}),
       });
 
       setSuccessMessage("Manutenção cadastrada com sucesso.");
@@ -94,8 +107,11 @@ export function useCreateMaintenanceViewModel() {
 
   return {
     vessels,
+    providers,
     vesselId,
     setVesselId,
+    providerPartyId,
+    setProviderPartyId,
     title,
     setTitle,
     description,

@@ -4,6 +4,11 @@ export async function getProviders() {
   return providers;
 }
 
+export async function getAccountProviders() {
+  const { apiFetch } = await import("./api.js");
+  return apiFetch("/providers");
+}
+
 export async function getProviderById(id) {
   return providers.find((provider) => provider.id === id) || null;
 }

@@ -5,7 +5,7 @@ import {
 import { apiFetch } from "./api";
 import { getFleetVessels } from "./vesselService";
 
-const completedStatuses = ["Concluída", "COMPLETED"];
+export const completedStatuses = ["Concluída", "COMPLETED"];
 const cancelledStatuses = ["Cancelada", "CANCELLED"];
 
 function formatDate(value) {
@@ -30,6 +30,9 @@ function toMaintenance(record, vesselNames) {
     vesselName: vesselNames.get(record.vesselId) || "Embarcação",
     statusTone: maintenanceStatusMeta[record.status]?.tone || "neutral",
     statusLabel: record.status,
+    providerPartyId: record.providerPartyId || null,
+    providerName: record.providerName || null,
+    review: record.review ?? null,
   };
 }
 
@@ -98,7 +101,15 @@ export async function createMaintenance(data) {
       type: data.type,
       date: data.date,
       status: data.status,
+      ...(data.providerPartyId ? { providerPartyId: data.providerPartyId } : {}),
     }),
+  });
+}
+
+export function patchMaintenance(id, payload) {
+  return apiFetch(`/maintenances/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
   });
 }
 
