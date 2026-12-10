@@ -392,6 +392,7 @@ textarea {
   display: flex;
   gap: 10px;
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 .back-link {
@@ -413,6 +414,8 @@ textarea {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 14px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .section-title h2 {
@@ -761,6 +764,7 @@ textarea {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 20px;
+  flex-wrap: wrap;
 }
 
 /* Rating */
@@ -1155,9 +1159,14 @@ textarea {
   color: var(--warning-fg);
 }
 
+.mnt > div {
+  min-width: 0;
+}
+
 .mnt__title {
   font-size: 14.5px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .mnt__meta {
@@ -1167,6 +1176,7 @@ textarea {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .mnt__due {
@@ -2184,6 +2194,25 @@ textarea {
   .mnt__due {
     grid-column: 2;
     text-align: left;
+  }
+
+  .btn,
+  .btn--sm {
+    min-height: 44px;
+  }
+
+  .subnav__item {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .post__header {
+    flex-wrap: wrap;
+  }
+
+  .post__time {
+    margin-left: 0;
   }
 }
 
@@ -4225,6 +4254,7 @@ textarea {
 .director-panel {
   margin-bottom: 18px;
   overflow: hidden;
+  min-width: 0;
 }
 
 .director-bars {
@@ -4249,6 +4279,10 @@ textarea {
   align-items: start;
 }
 
+.director-split > * {
+  min-width: 0;
+}
+
 .director-list {
   display: grid;
   max-height: 620px;
@@ -4265,6 +4299,7 @@ textarea {
   color: var(--ink);
   text-align: left;
   cursor: pointer;
+  min-width: 0;
 }
 
 .director-list__item:hover,
@@ -4274,11 +4309,13 @@ textarea {
 
 .director-list__item strong {
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .director-list__item small {
   color: var(--muted);
   font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .director-meta {
@@ -4310,6 +4347,7 @@ textarea {
 .director-answers span {
   margin-top: 2px;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .director-field {
