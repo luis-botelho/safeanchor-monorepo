@@ -97,6 +97,23 @@ export default function MaintenanceForm({
         onChange={(event) => viewModel.setStatus(event.target.value)}
       />
 
+      <label className="field__label" htmlFor="mnt-provider">
+        Prestador responsável
+      </label>
+      <select
+        id="mnt-provider"
+        className="select"
+        value={viewModel.providerPartyId}
+        onChange={(event) => viewModel.setProviderPartyId(event.target.value)}
+      >
+        <option value="">Sem prestador</option>
+        {viewModel.providers.map((provider) => (
+          <option key={provider.id} value={provider.id}>
+            {provider.name}
+          </option>
+        ))}
+      </select>
+
       <SubmitButton
         busy={viewModel.isLoading}
         idleLabel={button}

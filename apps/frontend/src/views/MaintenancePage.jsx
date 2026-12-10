@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { getPriorityTone } from "../services/maintenanceService";
 import {
-  getUpcomingMaintenance,
-  getMaintenanceHistory,
-  getPriorityTone,
-} from "../services/maintenanceService";
+  canCompleteMaintenance,
+  canReviewMaintenance,
+} from "../services/maintenanceReviewRules";
+import { useMaintenanceListViewModel } from "../viewmodels/useMaintenanceListViewModel";
 import PageHeader from "../components/PageHeader";
 import StatusBadge from "../components/StatusBadge";
 import Icon from "../components/Icon";
@@ -13,46 +13,21 @@ import ErrorState from "../components/ErrorState";
 import { ListSkeleton } from "../components/PageSkeletons";
 
 export default function MaintenancePage() {
-  const [upcoming, setUpcoming] = useState([]);
-  const [history, setHistory] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const load = useCallback(() => {
-    let active = true;
-
-    setIsLoading(true);
-    setError("");
-
-    Promise.all([getUpcomingMaintenance(), getMaintenanceHistory()])
-      .then(([open, done]) => {
-        if (!active) return;
-
-        setUpcoming(open);
-        setHistory(done);
-      })
-      .catch((error) => {
-        if (active) {
-          setError(error.message || "Não foi possível carregar as manutenções.");
-        }
-      })
-      .finally(() => {
-        if (active) setIsLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => load(), [load]);
+  const { upcoming, history, isLoading, error, complete, refresh } =
+    useMaintenanceListViewModel();
 
   if (isLoading) {
     return <ListSkeleton label="Carregando manutenções" rows={5} />;
   }
 
-  if (error) {
-    return <ErrorState title="Não foi possível carregar as manutenções" message={error} onRetry={load} />;
+  if (error && upcoming.length === 0 && history.length === 0) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar as manutenções"
+        message={error}
+        onRetry={refresh}
+      />
+    );
   }
 
   return (
@@ -68,6 +43,12 @@ export default function MaintenancePage() {
           </Link>
         }
       />
+
+      {error && (
+        <p className="alert alert--error" role="alert">
+          {error}
+        </p>
+      )}
 
       <section className="card" style={{ marginBottom: 18 }}>
         <div className="card--padding">
@@ -100,6 +81,17 @@ export default function MaintenancePage() {
               <div className="mnt__due">
                 <span className="mnt__due-date">{item.date}</span>
                 <span className="mnt__due-label">prazo</span>
+                {canCompleteMaintenance(item) && (
+                  <div style={{ marginTop: 8 }}>
+                    <button
+                      type="button"
+                      className="btn btn--primary btn--sm"
+                      onClick={() => complete(item.id)}
+                    >
+                      Concluir
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           ))
@@ -133,6 +125,34 @@ export default function MaintenancePage() {
               <div className="mnt__due">
                 <span className="mnt__due-date">{item.date}</span>
                 <span className="mnt__due-label">{item.cost}</span>
+                {(item.providerPartyId || canReviewMaintenance(item)) && (
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 8,
+                      justifyContent: "flex-end",
+                      flexWrap: "wrap",
+                      marginTop: 8,
+                    }}
+                  >
+                    {item.providerPartyId && (
+                      <Link
+                        className="btn btn--ghost btn--sm"
+                        to={`/providers/${encodeURIComponent(item.providerPartyId)}`}
+                      >
+                        Ver prestador
+                      </Link>
+                    )}
+                    {canReviewMaintenance(item) && (
+                      <Link
+                        className="btn btn--primary btn--sm"
+                        to={`/maintenance/${encodeURIComponent(item.id)}/review`}
+                      >
+                        Avaliar
+                      </Link>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           ))

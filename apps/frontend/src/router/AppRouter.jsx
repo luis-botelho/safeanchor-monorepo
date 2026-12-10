@@ -14,10 +14,12 @@ import DashboardPage from "../views/PersonaDashboardPage";
 import FleetPage from "../views/FleetPage";
 import VesselDetailPage from "../views/VesselDetailPage";
 import MaintenancePage from "../views/MaintenancePage";
+import CreateReviewPage from "../views/CreateReviewPage";
 import DocumentsPage from "../views/DocumentsPage";
 import CreateDocumentPage from "../views/CreateDocumentPage";
 import ServiceProvidersPage from "../views/ServiceProvidersPage";
 import ProviderProfilePage from "../views/ProviderProfilePage";
+import ProviderReputationPage from "../views/ProviderReputationPage";
 import ServiceRequestsPage from "../views/ServiceRequestsPage";
 import NewServiceRequestPage from "../views/NewServiceRequestPage";
 import MarinasPage from "../views/MarinasPage";
@@ -51,6 +53,7 @@ import InspectionDetailPage from "../views/InspectionDetailPage";
 import NewInspectionPage from "../views/NewInspectionPage";
 import DirectorDashboardPage from "../views/DirectorDashboardPage";
 import DirectorResponsesPage from "../views/DirectorResponsesPage";
+import DirectorReviewsPage from "../views/DirectorReviewsPage";
 import DirectorUsersPage from "../views/DirectorUsersPage";
 import DirectorAuditPage from "../views/DirectorAuditPage";
 
@@ -70,6 +73,7 @@ export default function AppRouter() {
       <Route element={<DirectorRoute />}>
         <Route path="/director" element={<DirectorDashboardPage />} />
         <Route path="/director/responses" element={<DirectorResponsesPage />} />
+        <Route path="/director/reviews" element={<DirectorReviewsPage />} />
         <Route path="/director/users" element={<DirectorUsersPage />} />
         <Route path="/director/audit" element={<DirectorAuditPage />} />
       </Route>
@@ -84,12 +88,14 @@ export default function AppRouter() {
 
         <Route path="/maintenance" element={<MaintenancePage />} />
         <Route path="/maintenance/new" element={<CreateMaintenancePage />} />
+        <Route path="/maintenance/:id/review" element={<CreateReviewPage />} />
 
         <Route path="/documents/new" element={<CreateDocumentPage />} />
         <Route path="/documents" element={<DocumentsPage />} />
 
         <Route path="/service-providers" element={<ServiceProvidersPage />} />
         <Route path="/service-providers/:id" element={<ProviderProfilePage />} />
+        <Route path="/providers/:partyId" element={<ProviderReputationPage />} />
         <Route path="/service-requests" element={<ServiceRequestsPage />} />
         <Route path="/service-requests/new" element={<NewServiceRequestPage />} />
         <Route path="/service-requests/:id" element={<ServiceRequestDetailPage />} />

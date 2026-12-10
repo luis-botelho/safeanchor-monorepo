@@ -13,6 +13,7 @@ function navFor(user) {
         items: [
           { to: "/director", label: "Visão geral", icon: "dashboard" },
           { to: "/director/responses", label: "Respostas da pesquisa", icon: "doc" },
+          { to: "/director/reviews", label: "Avaliações", icon: "star" },
           { to: "/director/users", label: "Usuários e papéis", icon: "users" },
           { to: "/director/audit", label: "Auditoria", icon: "check" },
         ],
@@ -52,9 +53,18 @@ function navFor(user) {
         title: "Reputação",
         items: [
           { to: "/profile", label: "Perfil profissional", icon: "user" },
+          ...(user.partyId
+            ? [
+                {
+                  to: `/providers/${user.partyId}`,
+                  label: "Perfil verificado",
+                  icon: "star",
+                },
+              ]
+            : []),
           {
             to: `/service-providers/${user.providerId || "prov-carlos"}`,
-            label: "Página pública",
+            label: "Página pública (demonstração)",
             icon: "users",
           },
         ],

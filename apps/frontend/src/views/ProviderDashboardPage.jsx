@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getProviderById } from "../services/providerService";
 import { getRequestsByProvider } from "../services/requestService";
+import { useProviderReviewsViewModel } from "../viewmodels/useProviderReviewsViewModel";
 import PageHeader from "../components/PageHeader";
 import StatusBadge from "../components/StatusBadge";
 import Avatar from "../components/Avatar";
@@ -20,9 +21,24 @@ const requestStatusMeta = {
   "Cancelado": "neutral",
 };
 
+function initialsOf(label) {
+  return String(label || "?")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+function formatReviewDate(value) {
+  return new Date(value).toLocaleDateString("pt-BR");
+}
+
 export default function ProviderDashboardPage() {
   const { user } = useAuth();
   const providerId = user?.providerId || "prov-carlos";
+  const reviewsModel = useProviderReviewsViewModel(user?.partyId);
 
   const [provider, setProvider] = useState(null);
   const [requests, setRequests] = useState([]);
@@ -64,6 +80,7 @@ export default function ProviderDashboardPage() {
   const pending = requests.filter((r) => r.status === "Aguardando orçamento");
   const active = requests.filter((r) => r.status === "Em andamento");
   const done = requests.filter((r) => r.status === "Concluído");
+  const summary = reviewsModel.data || { average: null, count: 0 };
 
   return (
     <div>
@@ -74,18 +91,18 @@ export default function ProviderDashboardPage() {
         actions={
           <>
             <Link className="btn btn--ghost" to={`/service-providers/${provider.id}`}>
-              Ver perfil público
+              Ver perfil público (demonstração)
             </Link>
-            <Link className="btn btn--primary" to="/jobs">
-              Jobs & oportunidades
+            <Link className="btn btn--primary" to={`/providers/${user?.partyId}`}>
+              Ver perfil verificado
             </Link>
           </>
         }
       />
 
       <div className="alert alert--spaced" role="status">
-        Dados de demonstração: solicitações, avaliações e oportunidades são
-        simulados localmente, sem chamadas à API.
+        Dados de demonstração: solicitações e oportunidades são simulados
+        localmente. Avaliações verificadas vêm da API — sem números inventados.
       </div>
 
       <div className="grid grid--4" style={{ marginBottom: 20 }}>
@@ -106,10 +123,14 @@ export default function ProviderDashboardPage() {
         />
         <StatCard
           label="Avaliação média"
-          value={provider.rating.toFixed(1)}
+          value={summary.count === 0 ? "—" : summary.average.toFixed(1)}
           icon="star"
           tone="success"
-          hint={`${provider.reviewsCount} avaliações`}
+          hint={
+            summary.count === 0
+              ? "sem avaliações verificadas"
+              : `${summary.count} avaliações verificadas`
+          }
         />
       </div>
 
@@ -289,25 +310,52 @@ export default function ProviderDashboardPage() {
             <div className="card--padding">
               <div className="section-title">
                 <h2>Avaliações recebidas</h2>
+                <Link
+                  className="section-title__link"
+                  to={`/providers/${user?.partyId}`}
+                >
+                  Ver perfil verificado
+                </Link>
               </div>
             </div>
-            {provider.reviews.map((review) => (
-              <div className="post" key={`${provider.id}-${review.author}`}>
-                <div className="post__header">
-                  <Avatar initials={review.avatar} size={34} />
-                  <div>
-                    <p className="post__author">{review.author}</p>
-                    <p className="post__author-role">{review.date}</p>
+            {reviewsModel.isLoading ? (
+              <div className="card--padding">
+                <p className="page-header__subtitle">Carregando avaliações…</p>
+              </div>
+            ) : reviewsModel.data?.reviews?.length ? (
+              reviewsModel.data.reviews.map((review) => (
+                <div className="post" key={review.id}>
+                  <div className="post__header">
+                    <Avatar initials={initialsOf(review.authorLabel)} size={34} />
+                    <div>
+                      <p className="post__author">{review.authorLabel}</p>
+                      <p className="post__author-role">
+                        Avaliação verificada em {formatReviewDate(review.createdAt)}
+                      </p>
+                    </div>
+                    <span className="post__time">
+                      <Rating value={review.rating} size={13} />
+                    </span>
                   </div>
-                  <span className="post__time">
-                    <Rating value={review.rating} size={13} />
-                  </span>
+                  {review.comment && (
+                    <p className="post__content" style={{ marginTop: 8 }}>
+                      {review.comment}
+                    </p>
+                  )}
                 </div>
-                <p className="post__content" style={{ marginTop: 8 }}>
-                  {review.comment}
+              ))
+            ) : (
+              <div className="card--padding">
+                <p className="page-header__subtitle">
+                  Ainda não há avaliações verificadas.
                 </p>
               </div>
-            ))}
+            )}
+            {reviewsModel.error && (
+              <p className="alert alert--error" role="alert">
+                {reviewsModel.error}
+              </p>
+            )}
           </section>
         </div>
       </div>
