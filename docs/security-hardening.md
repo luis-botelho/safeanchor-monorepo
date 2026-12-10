@@ -37,7 +37,7 @@ migration nem por campo enviado no cadastro.
 | SA-04 | Token de acesso e perfil ficam apenas na memória da aba; não há `localStorage` para sessão. Logout chama `/auth/logout`, e um `401` dispara limpeza local. |
 | SA-05 | `GET /research/nonce` emite nonce assinado pelo servidor, com validade de 10 minutos; `POST /research` valida nonce, versão e aceite. IP, user-agent e timestamp do servidor são gravados em `DirectorAction` (auditoria mínima), sem migration nova. |
 | SA-07 | `helmet()` e `app.disable("x-powered-by")` no backend; headers de segurança no `vercel.json` e em `public/_headers`; CSP em `Content-Security-Policy-Report-Only` com `report-uri` para `/api/csp-report`, que registra violações de forma saneada e limitada por IP. |
-| SA-06/SA-11 | Validação simples de tipos e tamanhos em register/login e em vessels, documents, inspections e maintenances, retornando `400` em vez de `500`. |
+| SA-06/SA-11 | Valida??o simples de tipos e tamanhos em register/login e em vessels, documents, inspections, maintenances, reviews/reports e modera??o da diretoria, retornando `400` em vez de `500`. |
 | SA-08 | Links `wa.me` e `mailto:` usam resumo sem contato por padrão; checkbox explícita permite incluir nome/contato. WhatsApp continua manual, sem envio automático. |
 | SA-09 | Rascunho local expira em 24 horas e é saneado; o envio limpa o rascunho; `safeanchor.researchResponses` guarda só o último envio, sem contato, também com expiração de 24 horas. |
 | SA-10/SA-12/SA-13/SA-14 | Resolvidos indiretamente por SA-03/SA-04: sem sessão em storage, `jwt.verify` com opções explícitas, segredo com tamanho mínimo validado e `x-request-id` sempre gerado no servidor. |

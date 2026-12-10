@@ -34,17 +34,19 @@ Este projeto agora e uma base simples para estudo.
   aparece na UI. As contas sao reais, criadas via API; persona e so navegacao —
   autorizacao por role e isolamento por Party. O campo de senha tem opcao de
   mostrar/ocultar e usa `autoComplete` para preencimento de credenciais.
-- Area da diretoria em `/director`, `/director/responses`, `/director/users` e
-  `/director/audit`: guard por `roleKey` no frontend e
+- Area da diretoria em `/director`, `/director/responses`, `/director/users`,
+  `/director/reviews` e `/director/audit`: guard por `roleKey` no frontend e
   `authorizeRoles("DIRECTOR","ADMIN")` no backend. A diretoria filtra respostas
   da pesquisa por status/perfil/cidade, registra decisao/status, altera
-  papel/persona e consulta auditoria minima (ator, alvo, acao, antes/depois e
-  data; nunca senha ou token).
+  papel/persona, modera avaliacoes (ocultar/republicar) e consulta auditoria
+  minima (ator, alvo, acao, antes/depois e data; nunca senha ou token).
 - API real: auth, vessels, maintenances, documents, inspections, preventiva,
-  checklists, research com consentimento explicito e os endpoints `/director/*`.
-  Marinas, prestadores, jobs, eventos, viagens, locacoes, marketplace,
-  comunidade, academy e IA sao mock; a linha do tempo usa `/activity` e a
-  "prontidao" segue calculada no cliente.
+  checklists, research com consentimento explicito, reviews verificados por OS
+  concluida (`/maintenances/:id/reviews`, `/providers/:partyId/reviews`,
+  `/reviews/:id/reports`) e endpoints `/director/*`. Marinas, prestadores,
+  jobs, eventos, viagens, locacoes, marketplace, comunidade, academy e IA sao
+  mock; a lista mock de prestadores segue rotulada como "Demonstracao". A linha
+  do tempo usa `/activity` e a "prontidao" segue calculada no cliente.
 - A pesquisa comeca por "Aceitar captura" ou "Recusar captura"
   (`safeanchor.researchConsent`, versao `2026-11-26`). Com aceite, respostas,
   perfil e contato opcional sao gravados em `ResearchResponse` e enviados por
@@ -71,12 +73,15 @@ Este projeto agora e uma base simples para estudo.
   Frontend tem headers no `vercel.json` e `public/_headers`, com CSP em
   `Report-Only` e `report-uri` para o backend. Detalhes em
   `docs/security-hardening.md`.
-- `npm test` no backend passa (45 testes no total, 42 passando, 3 integracoes puladas),
-  incluindo `test/research-consent.test.js`, logout, headers, CSP e validacao. As migrations
+- `npm.cmd test --prefix apps/backend` passa (71 testes no total, 68 passando, 3 integracoes puladas),
+  incluindo reviews/denuncias/moderacao, `test/research-consent.test.js`, logout, headers, CSP e validacao.
+  `npm.cmd test --prefix apps/frontend` passa (15 testes). As migrations
   `20261127000000_add_director_role` e
   `20261127000100_add_research_consent_and_director` foram aplicadas em
-  produção por bootstrap temporário removido no mesmo ciclo.
-  `npm.cmd run verify:demo` fecha 157/157 checks.
+  producao por bootstrap temporario removido no mesmo ciclo. A migration
+  `20261203000000_add_verified_reviews` esta versionada e precisa ser aplicada
+  em producao antes do deploy da Fatia 2.
+  `npm.cmd run verify:demo` fecha 157/157 checks (producao atual).
 - Node 22 no backend e no CI. No Windows use `npm.cmd`, `Copy-Item` e
   `$env:VAR=...`.
 - Nunca versione `.env`, rode seed/migrations contra producao ou reintroduza

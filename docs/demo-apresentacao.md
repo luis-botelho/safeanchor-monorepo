@@ -119,6 +119,22 @@ Mostre os cartões de frota, manutenções e documentos. Números esperados:
    /inspections/:id/complete`): a inspeção fica concluída **sem certificado**
    (`certificate: null`). Use isso para explicar a regra de conformidade.
 
+### Passo 6.1 - Reputacao verificada (Fatia 2, 3 min)
+
+1. Em **Manutencoes** (`/maintenance`), crie uma OS e selecione um **Prestador
+   responsavel** (contas reais da API). Sem prestador, a OS segue normal, mas
+   nao gera avaliacao verificada.
+2. Marque a OS como **Concluir**. O sistema congela prestador/status da OS
+   avaliada (nao permite editar OS ja avaliada).
+3. Clique em **Avaliar** na OS concluida: informe nota (1-5) e comentario
+   opcional. A avaliacao so existe para OS concluida com prestador e e unica
+   por OS.
+4. Abra **Ver prestador** (`/providers/:partyId`): a media e contagem sao
+   calculadas de avaliacoes reais; conta sem review mostra estado vazio honesto.
+   O autor aparece como primeiro nome + inicial.
+5. Na pagina do prestador, use **Denunciar** para sinalizar uma avaliacao
+   (motivo obrigatorio). Denuncia duplicada pelo mesmo usuario e bloqueada.
+
 ### Passo 7 — Troca de persona (4 min)
 
 1. Volte a `/login` (menu **Sair**).
@@ -141,7 +157,10 @@ Mostre os cartões de frota, manutenções e documentos. Números esperados:
 3. Em **Usuários e papéis** (`/director/users`), mostre a alteração de
    papel/persona. Ajustes no próprio papel ou na remoção do último diretor são
    bloqueados.
-4. Em **Auditoria** (`/director/audit`), mostre o registro mínimo: ator, alvo,
+4. Em **Avaliacoes** (`/director/reviews`), filtre por status, abra as
+   denuncias e oculte/republique uma avaliacao. A acao grava `DirectorAction`
+   e marca denuncias como resolvidas ao ocultar.
+5. Em **Auditoria** (`/director/audit`), mostre o registro mínimo: ator, alvo,
    ação, antes/depois e data. Reforce que senha e token **nunca** entram na
    auditoria. As rotas exigem `roleKey` `DIRECTOR`/`ADMIN` no frontend e
    `authorizeRoles("DIRECTOR","ADMIN")` no backend; o CORS segue restrito à
@@ -172,7 +191,8 @@ pintura). Marina: Renata Almeida (Marina Costa Azul).
 |---|---|
 | Login, cadastro, `/auth/me` | Marinas e detalhe de marina |
 | Frota (`/vessels`) e criação | Prestadores e perf públicos |
-| Manutenção e dashboard (`/maintenances`) | Solicitações de serviço e jobs |
+| Manuten??o e dashboard (`/maintenances`) | Solicita??es de servi?o e jobs |
+| Reviews verificados por OS (`/maintenances/:id/reviews`, `/providers/:partyId`, `/reviews/:id/reports`) | Cat?logo mock de prestadores/perfis p?blicos |
 | Documentos (`/documents`) | Eventos, comunidade, marketplace |
 | Inspeções, checklist e certificado | Viagens, locações de barco, Academy, IA |
 | Manutenção preventiva, templates e execuções de checklist | “Prontidão” do dashboard |

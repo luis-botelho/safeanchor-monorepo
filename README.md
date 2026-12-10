@@ -505,6 +505,7 @@ Itens do rebaseline ainda incompletos:
 
 - [ ] **034** — upload de arquivos e Supabase Storage (metadados, validade e listagem ja funcionam)
 - [ ] **036** — checklist mobile/offline e revalidacao de QR Code
+- [ ] **Fatia 2 (reputacao verificada)** - codigo no branch `feat/verified-reviews` (prestador na OS, conclusao, review verificada, perfil real, denuncia e moderacao na diretoria). Falta aplicar migration em producao e promover por PR.
 
 **038 concluida:** Pages e Vercel no ar; `/health` da Vercel responde `200` com
 `database: up`, PRs #175 a #181 mergeados em `main`. A area da
@@ -523,7 +524,7 @@ final fechou 157/157 checks.
 
 ### Blocked
 
-- **Novas migrations em producao** — a Vercel nao devolve segredos via CLI; exige `DIRECT_URL` do Supabase fornecida pelo usuario. As migrations antigas e as duas novas estao aplicadas e o banco esta saudavel (`/health` 200, `database: "up"`). Ver `docs/handoff-freeze.md`.
+- **Novas migrations em producao** — a Vercel nao devolve segredos via CLI; exige `DIRECT_URL` do Supabase fornecida pelo usuario. As migrations antigas e as duas da diretoria estao aplicadas; a `20261203000000_add_verified_reviews` (Fatia 2) ainda precisa ser aplicada em producao. Banco saudavel (`/health` 200, `database: "up"`). Ver `docs/handoff-freeze.md`.
 - **Upload de documentos** — depende de Supabase Storage e politicas de acesso.
 
 ### Known Limitations (verificadas)
